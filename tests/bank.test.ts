@@ -1,7 +1,7 @@
 /* Checks on the question bank only. Run alone with: npx vitest run tests/bank.test.ts */
 import { describe, expect, it } from "vitest";
 import { BANK, CLUSTERS, CLUSTER_IDS, QUESTIONS, topicsOf } from "@/lib/questions";
-import { DAILY_MIN, countByCluster, dailyEnabled, validate } from "@/lib/game-engine";
+import { DAILY_MIN, countByCluster, dailyEnabled, match, validate } from "@/lib/game-engine";
 
 describe("question bank", () => {
   it("has no data problems", () => {
@@ -18,8 +18,8 @@ describe("question bank", () => {
     });
     console.info(["Prompts per cluster:", ...lines, "  all " + String(QUESTIONS.length).padStart(4)].join("\n"));
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(QUESTIONS.length);
-    for (const c of CLUSTER_IDS) expect(counts[c]).toBeGreaterThanOrEqual(75);
-    expect(QUESTIONS.length).toBeGreaterThanOrEqual(375);
+    for (const c of CLUSTER_IDS) expect(counts[c]).toBeGreaterThanOrEqual(125);
+    expect(QUESTIONS.length).toBeGreaterThanOrEqual(625);
   });
   it("opens the daily round in every cluster", () => {
     for (const c of CLUSTER_IDS) expect(dailyEnabled(QUESTIONS, c)).toBe(true);
@@ -30,6 +30,19 @@ describe("question bank", () => {
     const original = new Set(["BMA-01", "ECO-01", "ECO-02", "POB-01", "POB-03", "LAW-01", "LAW-02", "LAW-03", "PFL-02", "ACC-02", "MKT-02", "MKT-05", "SEL-03"]);
     const off = QUESTIONS.filter((q) => !original.has(q.id) && q.a.length < 8).map((q) => q.id + ": " + q.a.length);
     expect(off).toEqual([]);
+  });
+  it("keeps the easy prompts easy: an example on the board, a wide board, plenty of common answers", () => {
+    const off: string[] = [];
+    for (const q of QUESTIONS.filter((x) => /E-dd$/.test(x.id))) {
+      const m = /(like ([^()]+))$/.exec(q.q);
+      const example = m ? match(q, m[1]) : null;
+      if (!example || example[1] > 2) off.push(q.id + ": the example is not a common answer on the board");
+      if (q.diff !== 1 || !q.since) off.push(q.id + ": must be difficulty 1 with a start day");
+      if (q.a.length < 20) off.push(q.id + ": fewer than 20 answers");
+      if (q.a.filter((r) => r[1] <= 2).length < 6) off.push(q.id + ": fewer than 6 answers at the two easiest levels");
+    }
+    expect(off).toEqual([]);
+    for (const c of CLUSTER_IDS) expect(BANK[c].filter((q) => q.diff === 1).length / BANK[c].length, c).toBeGreaterThan(0.5);
   });
   it("spreads each cluster over several topics and all three difficulties", () => {
     for (const c of CLUSTER_IDS) {

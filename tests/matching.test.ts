@@ -39,6 +39,22 @@ describe("a slip is not a different answer", () => {
   });
 });
 
+describe("a verb with or without -ing", () => {
+  const q = board("Taking a break", "Run ads", "Saving money", ["Listening", "listen to them"], "Plane", "Marketing research");
+  const got = (text: string) => matchDetail(q, text);
+  it("is the same answer, and counts as typed correctly", () => {
+    for (const [text, answer] of [["take a break", "Taking a break"], ["takes a break", "Taking a break"], ["running ads", "Run ads"], ["save money", "Saving money"],
+      ["listen", "Listening"], ["listening to them", "Listening"], ["breaks taking", "Taking a break"]]) {
+      expect(got(text), text).toMatchObject({ exact: true });
+      expect(got(text)?.row[0], text).toBe(answer);
+    }
+  });
+  it("does not join words that only differ by a final e", () => {
+    expect(got("plan")).toBeNull();
+    expect(got("market research")?.row[0]).toBe("Marketing research");
+  });
+});
+
 describe("did you mean", () => {
   const q = board(["Penetration pricing", "penetration"], "Cost of goods sold", "Accounts receivable", "Franchise", "Bond", "Libraries");
   it("says a correctly typed answer is exact, whatever the case, order, plural or joining words", () => {

@@ -53,6 +53,27 @@ function singular(word: string): string {
   return w;
 }
 
+/** A form of an answer in which a verb is the same with or without "-ing": "taking a break" and "take a break",
+    "running ads" and "run ads", "saving money" and "save money" all give the same key. It is only used when one of the
+    two answers being compared has an "-ing" word, so "plan" never becomes "plane". */
+function verbKey(s: string): { key: string; ing: boolean } {
+  let ing = false;
+  const key = words(s)
+    .filter((w) => !LINK_WORDS.has(w))
+    .map(singular)
+    .map((w) => {
+      if (w.length >= 6 && w.endsWith("ing")) {
+        ing = true;
+        const base = w.slice(0, -3);
+        return base.length > 2 && base[base.length - 1] === base[base.length - 2] ? base.slice(0, -1) : base;
+      }
+      return w.length >= 4 && w.endsWith("e") ? w.slice(0, -1) : w;
+    })
+    .sort()
+    .join("");
+  return { key, ing };
+}
+
 /** Typing mistakes between two strings: a missing, extra or wrong letter, or two neighbouring letters swapped, each
     count as one. Returns 9 when the lengths differ by more than could be forgiven. */
 function typos(a: string, b: string): number {
@@ -141,7 +162,7 @@ export interface MatchResult {
 }
 
 /** Finds the answer row for typed text, and says whether it was typed correctly. An exact match wins, then a match
-    that ignores word order, plurals and joining words: both count as exact. Otherwise typing mistakes are forgiven:
+    that ignores word order, plurals and joining words, then one that ignores "-ing" on a verb: all count as exact. Otherwise typing mistakes are forgiven:
     one when both the typed text and the answer have 5+ letters, two when both have 9+. Two neighbouring letters
     swapped count as one mistake; in words under seven letters a single wrong letter is not forgiven; and a change
     that makes a different answer (a number, a short word, a prefix such as un- or im-, max for min) is never a
@@ -158,6 +179,14 @@ export function matchDetail(question: Question, input: string): MatchResult | nu
   }
   for (const { row, y } of aliases) if (x === y || xs === y.replace(/s$/, "")) return { row, exact: true };
   if (xl) for (const { row, yl } of aliases) if (xl === yl) return { row, exact: true };
+  // "take a break" and "taking a break" are the same answer
+  const xv = verbKey(input);
+  if (xv.key) {
+    for (const { row, text } of aliases) {
+      const yv = verbKey(text);
+      if (xv.key === yv.key && (xv.ing || yv.ing)) return { row, exact: true };
+    }
+  }
   let best: AnswerRow | null = null;
   let bestDistance = 9;
   for (const { row, text, y, yl } of aliases) {

@@ -640,3 +640,34 @@ A review found boards where the top level was not rare. On 13 older boards the m
 moved down one level (ECO-07, LAW-04, BMA-06, BA-05, SBM-02, INO-01, FRN-07, INO-06, INV-04, INV-01, BNK-02, INV-03),
 and every new board has about a quarter or less at the top. Eighteen older boards still have more than a third of
 their answers at the top level, among them PFL-07, INV-06, ACC-05, INS-03, LAW-06 and HRM-06.
+
+## Easy prompts (250 prompts, 30 November 2026)
+
+Players said the prompts were too hard, so each cluster gained 50 easy prompts (ids `BMAE-`, `ENTE-`, `FINE-`, `HTE-`,
+`MKTE-` 01 to 50, in `lib/questions/bank/<cluster>-easy.ts`). The bank is now 625 prompts, 125 in each cluster, and
+about 59% of each cluster is tagged easy. The new prompts join daily rounds from 1 December 2026.
+
+How they differ from the older prompts: plain words, an example answer in brackets that is on the board, at least 20
+answers with at least 6 at Roll Call or Club Meeting, and many more accepted wordings on the open "Name a way to..."
+boards. About 20 per cluster are everyday (brands, jobs, places), about 20 are people-and-workplace scenarios, and
+about 10 are first-week basics.
+
+How they were checked: one AI agent wrote each cluster's 50; a second agent typed 10 answers per prompt without seeing
+the board (2,500 in all) and added the sensible ones that missed, then fact-checked the rows. After the fixes 2,483 of
+the 2,500 landed; the other 17 were judged wrong or unsuitable. No person has read them yet.
+
+For a person to decide:
+
+- Brand and company rows go out of date. Checked by web search: Spirit Airlines (removed, stopped flying May 2026),
+  LIV Golf (removed), Mr. Pibb, Sun Country, Avelo, TGI Fridays, Lunchly. Most other brand rows were checked from the
+  agents' memory only: HTE-01 to 08, 18, 19, 44; MKTE-01 to 12, 16, 19; FINE-01, 02, 07, 09, 10; ENTE-03, 12, 15.
+- FINE-18 (billionaires): LeBron James, Tiger Woods, Magic Johnson and Tyler Perry are near the line. Political
+  figures are left off on purpose.
+- FINE-07 (public companies): any listed company is right, so unlisted ones will still miss. Private companies are
+  off the board on purpose.
+- FINE-48: phone plans and internet are left off as "needs"; ENTE-46: paying workers and bills is not "profit".
+- ENTE-47 has a "Tariffs" row; BMAE-37 lists "Failing a drug test" and "Harassment" as reasons a worker is fired.
+- HTE-15 leaves beer off the stadium board; HTE-12 lists 22 states, so other states miss.
+- Easy versions of older prompts, which may feel like repeats in a mixed round: HTE-28 and MKTE-26 with BCM-08;
+  HTE-30 with HT-08; HTE-42 with LDG-10; HTE-41 with TRV-01; MKTE-13 with PROM-01; MKTE-45 with MKR-01;
+  ENTE-37 with SBM-05; ENTE-40 with SBM-01; BMAE-46 with ECO-06.
