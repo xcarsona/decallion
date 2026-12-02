@@ -1,0 +1,368 @@
+code,area,level,topic,unit,covered
+BL:163,Business Law,CS,following what a law is meant to achieve,core-business-law,planned
+BL:067,Business Law,SP,what law is and where it comes from,core-business-law,later
+BL:068,Business Law,SP,how the american court system is set up,core-business-law,later
+BL:051,Business Law,SP,"patents, copyrights, trademarks and trade secrets",core-business-law,later
+BL:001,Business Law,SP,common legal problems a business can face,core-business-law,later
+BL:069,Business Law,SP,civil wrongs a business can be sued for,core-business-law,later
+BL:002,Business Law,SP,what makes a contract enforceable,core-business-law,later
+BL:070,Business Law,SP,the steps a lawsuit goes through,core-business-law,later
+BL:071,Business Law,SP,rights and duties of lenders and borrowers,core-business-law,later
+BL:072,Business Law,SP,when one party acts for another,core-business-law,later
+BL:073,Business Law,SP,"laws that protect air, water and land",core-business-law,later
+BL:074,Business Law,SP,rules made and enforced by government agencies,core-business-law,later
+BL:003,Business Law,CS,"sole proprietorships, partnerships, corporations and other ownership forms",core-business-law,planned
+BL:145,Business Law,SP,laws on selling to and buying from abroad,core-business-law,later
+BL:126,Business Law,SP,rules for moving goods across a border,core-business-law,later
+CO:054,Communication Skills,PQ,where to find trustworthy written information,core-communication,planned
+CO:055,Communication Skills,PQ,pulling the useful facts out of a text,core-communication,planned
+CO:056,Communication Skills,PQ,doing a task from written steps,core-communication,planned
+CO:057,Communication Skills,CS,finding the rules in a company's own documents,core-communication,planned
+CO:082,Communication Skills,PQ,ways to encourage the person who is talking,core-communication,planned
+CO:119,Communication Skills,PQ,doing a task from spoken instructions,core-communication,planned
+CO:017,Communication Skills,PQ,listening closely and showing you understood,core-communication,planned
+CO:147,Communication Skills,PQ,what makes spoken messages clear and useful,core-communication,planned
+CO:058,Communication Skills,PQ,asking questions that get what you need,core-communication,planned
+CO:059,Communication Skills,PQ,reading body language and tone of voice,core-communication,planned
+CO:060,Communication Skills,PQ,"giving honest, useful answers to questions",core-communication,planned
+CO:083,Communication Skills,PQ,telling someone how to do a task,core-communication,planned
+CO:084,Communication Skills,CS,matching how you talk to your listener,core-communication,planned
+CO:061,Communication Skills,CS,backing up your idea calmly with facts,core-communication,planned
+CO:114,Communication Skills,CS,answering and making work phone calls well,core-communication,planned
+CO:053,Communication Skills,CS,taking part in a group talk,core-communication,planned
+CO:201,Communication Skills,SP,leading a group talk,core-communication,later
+CO:025,Communication Skills,SP,giving a talk in front of people,core-communication,later
+CO:085,Communication Skills,CS,ways to take useful notes,core-communication,planned
+CO:086,Communication Skills,CS,putting information in a sensible order,core-communication,planned
+CO:087,Communication Skills,CS,picking charts and pictures that explain data,core-communication,planned
+CO:016,Communication Skills,CS,what makes business writing clear and useful,core-communication,planned
+CO:088,Communication Skills,CS,choosing the right layout for work writing,core-communication,planned
+CO:089,Communication Skills,CS,checking and fixing your own writing,core-communication,planned
+CO:090,Communication Skills,CS,emails that sound right at work,core-communication,planned
+CO:133,Communication Skills,CS,the parts and tone of a business letter,core-communication,planned
+CO:039,Communication Skills,CS,messages that pass along news or facts,core-communication,planned
+CO:040,Communication Skills,CS,messages that ask for information,core-communication,planned
+CO:031,Communication Skills,SP,messages meant to change someone's mind,core-communication,later
+CO:091,Communication Skills,SP,one-page overviews of long reports,core-communication,later
+CO:094,Communication Skills,SP,putting together a short report,core-communication,later
+CO:202,Communication Skills,SP,"how emails, texts and chats can hurt a business",core-communication,later
+CO:203,Communication Skills,SP,changing your writing to suit the reader,core-communication,later
+CO:204,Communication Skills,SP,turning data into pictures like infographics,core-communication,later
+CO:205,Communication Skills,CS,how your online image affects your employer,core-communication,planned
+CO:206,Communication Skills,CS,work accounts versus personal accounts on social media,core-communication,planned
+CO:014,Communication Skills,CS,how information moves among people at work,core-communication,planned
+CO:092,Communication Skills,CS,"picking email, chat, a call or face-to-face",core-communication,planned
+CO:063,Communication Skills,CS,taking part in a team meeting at work,core-communication,planned
+CO:067,Communication Skills,CS,working in a group to fix a problem,core-communication,planned
+CR:003,Customer Relations,CS,what good customer relationships are and why they pay,core-customer-relations,planned
+CR:004,Customer Relations,CS,an attitude of putting the customer first,core-customer-relations,planned
+CR:029,Customer Relations,CS,building a friendly connection with a customer,core-customer-relations,planned
+CR:005,Customer Relations,CS,words and tone that show you want to help,core-customer-relations,planned
+CR:006,Customer Relations,CS,answering customers' questions well,core-customer-relations,planned
+CR:019,Customer Relations,CS,adjusting how you talk for different backgrounds,core-customer-relations,planned
+CR:007,Customer Relations,CS,explaining store rules so customers understand them,core-customer-relations,planned
+CR:030,Customer Relations,SP,keeping customers for the long run,core-customer-relations,later
+CR:009,Customer Relations,CS,staying calm with rude or angry customers,core-customer-relations,planned
+CR:010,Customer Relations,CS,steps for dealing with a customer's complaint,core-customer-relations,planned
+CR:001,Customer Relations,CS,what a company promises its customers every time,core-customer-relations,planned
+CR:002,Customer Relations,CS,how workers' behavior shapes the company's reputation,core-customer-relations,planned
+CR:016,Customer Relations,SP,what crm is and how it helps a business,core-customer-relations,later
+CR:017,Customer Relations,SP,being fair and honest with customer information,core-customer-relations,later
+CR:018,Customer Relations,SP,software and tools used to track customers,core-customer-relations,later
+EC:002,Economics,CS,how goods differ from services,core-economics,planned
+EC:003,Economics,CS,the resources used to make things,core-economics,planned
+EC:001,Economics,CS,what economics is: scarcity and choices,core-economics,planned
+EC:004,Economics,CS,the kinds of usefulness businesses add,core-economics,planned
+EC:005,Economics,CS,how supply and demand work,core-economics,planned
+EC:006,Economics,CS,what prices do in a market,core-economics,planned
+EC:070,Economics,CS,what business does for society,core-economics,planned
+EC:071,Economics,CS,the main kinds of work inside a business,core-economics,planned
+EC:138,Economics,SP,different ways a business makes money,core-economics,later
+EC:103,Economics,SP,how companies arrange their people and departments,core-economics,later
+EC:104,Economics,SP,the worldwide setting companies work in,core-economics,later
+EC:105,Economics,SP,outside forces that shape a business,core-economics,later
+EC:106,Economics,SP,right and wrong in business decisions,core-economics,later
+EC:107,Economics,SP,how companies change to keep up,core-economics,later
+EC:007,Economics,CS,"market, command, traditional and mixed economies",core-economics,planned
+EC:065,Economics,CS,how small businesses help a market economy,core-economics,planned
+EC:009,Economics,CS,what private enterprise means,core-economics,planned
+EC:010,Economics,CS,what raises or lowers profit,core-economics,planned
+EC:011,Economics,CS,the kinds of risk businesses face,core-economics,planned
+EC:012,Economics,CS,what competition is and why it helps buyers,core-economics,planned
+EC:008,Economics,CS,what government does for and to business,core-economics,planned
+EC:072,Economics,SP,what taxes are and what they fund,core-economics,later
+EC:013,Economics,CS,what productivity is and how to raise it,core-economics,planned
+EC:014,Economics,SP,how splitting up jobs boosts output,core-economics,later
+EC:015,Economics,SP,labor unions and how they deal with employers,core-economics,later
+EC:023,Economics,SP,why adding more eventually yields less,core-economics,later
+EC:081,Economics,SP,consumer spending as a sign of economic health,core-economics,later
+EC:083,Economics,SP,how rising prices affect businesses,core-economics,later
+EC:017,Economics,SP,what GDP measures,core-economics,later
+EC:082,Economics,SP,what jobless numbers mean for a country,core-economics,later
+EC:084,Economics,SP,how changing interest rates ripple through business,core-economics,later
+EC:018,Economics,SP,"booms, slumps and what they do to firms",core-economics,later
+EC:016,Economics,SP,why countries trade with each other,core-economics,later
+EC:109,Economics,SP,how a connected world changes business,core-economics,later
+EC:100,Economics,SP,what moves currency values and why it matters,core-economics,later
+EC:110,Economics,SP,cultural manners in cross-border business dealings,core-economics,later
+EC:045,Economics,SP,how culture and society shape trade,core-economics,later
+EC:111,Economics,SP,how online communication changed worldwide business,core-economics,later
+EC:112,Economics,SP,trade blocs and what they change for firms,core-economics,later
+EC:113,Economics,SP,how politics helps or blocks trade,core-economics,later
+EC:114,Economics,SP,how location and terrain shape trade,core-economics,later
+EC:115,Economics,SP,how a nation's past shapes its trade,core-economics,later
+EC:116,Economics,SP,how a nation's wealth level shapes trade,core-economics,later
+EC:140,Economics,SP,bribes and improper payments abroad,core-economics,later
+EC:141,Economics,SP,papers and shots needed for work trips abroad,core-economics,later
+EI:001,Emotional Intelligence,PQ,what emotional intelligence is,core-emotional-intelligence,planned
+EI:016,Emotional Intelligence,PQ,what self-esteem is and why it matters,core-emotional-intelligence,planned
+EI:017,Emotional Intelligence,PQ,spotting and getting past your own biases,core-emotional-intelligence,planned
+EI:002,Emotional Intelligence,PQ,your own strong and weak points,core-emotional-intelligence,planned
+EI:126,Emotional Intelligence,PQ,checking your actions against your values,core-emotional-intelligence,planned
+EI:018,Emotional Intelligence,PQ,personality traits employers look for,core-emotional-intelligence,planned
+EI:023,Emotional Intelligence,PQ,acting with confidence in yourself,core-emotional-intelligence,planned
+EI:020,Emotional Intelligence,PQ,showing you care about the work,core-emotional-intelligence,planned
+EI:024,Emotional Intelligence,PQ,why starting things unasked matters,core-emotional-intelligence,planned
+EI:022,Emotional Intelligence,PQ,being honest and keeping your word,core-emotional-intelligence,planned
+EI:021,Emotional Intelligence,PQ,being someone others can count on,core-emotional-intelligence,planned
+EI:127,Emotional Intelligence,PQ,treating people fairly,core-emotional-intelligence,planned
+EI:091,Emotional Intelligence,PQ,weighing what a personal choice could cost,core-emotional-intelligence,planned
+EI:004,Emotional Intelligence,PQ,ethical habits on the job,core-emotional-intelligence,planned
+EI:075,Emotional Intelligence,PQ,owning your choices and their results,core-emotional-intelligence,planned
+EI:128,Emotional Intelligence,CS,how trust between people gets built,core-emotional-intelligence,planned
+EI:123,Emotional Intelligence,CS,what ethics is,core-emotional-intelligence,planned
+EI:124,Emotional Intelligence,CS,why ethical dilemmas come up,core-emotional-intelligence,planned
+EI:125,Emotional Intelligence,CS,spotting and handling an ethical dilemma,core-emotional-intelligence,planned
+EI:077,Emotional Intelligence,CS,keeping promises and deadlines on time,core-emotional-intelligence,planned
+EI:092,Emotional Intelligence,CS,staying comfortable when things are unclear,core-emotional-intelligence,planned
+EI:019,Emotional Intelligence,PQ,keeping an upbeat outlook at work,core-emotional-intelligence,planned
+EI:025,Emotional Intelligence,PQ,keeping your reactions under control,core-emotional-intelligence,planned
+EI:003,Emotional Intelligence,PQ,using feedback to get better,core-emotional-intelligence,planned
+EI:026,Emotional Intelligence,PQ,coping when things change,core-emotional-intelligence,planned
+EI:029,Emotional Intelligence,PQ,leaving other people's private matters alone,core-emotional-intelligence,planned
+EI:030,Emotional Intelligence,PQ,seeing things from another person's side,core-emotional-intelligence,planned
+EI:103,Emotional Intelligence,CS,keeping secrets you are trusted with,core-emotional-intelligence,planned
+EI:033,Emotional Intelligence,CS,respecting customs different from your own,core-emotional-intelligence,planned
+EI:104,Emotional Intelligence,SP,using personality types at work,core-emotional-intelligence,later
+EI:007,Emotional Intelligence,PQ,what makes communication work,core-emotional-intelligence,planned
+EI:038,Emotional Intelligence,SP,ethics of sharing information,core-emotional-intelligence,later
+EI:129,Emotional Intelligence,SP,encouraging frank and open talk,core-emotional-intelligence,later
+EI:130,Emotional Intelligence,SP,working jointly with other people,core-emotional-intelligence,later
+EI:106,Emotional Intelligence,SP,asking others for feedback,core-emotional-intelligence,later
+EI:107,Emotional Intelligence,SP,gathering ideas through social media,core-emotional-intelligence,later
+EI:108,Emotional Intelligence,SP,pitching your ideas to other people,core-emotional-intelligence,later
+EI:012,Emotional Intelligence,SP,changing someone's mind with good reasons,core-emotional-intelligence,later
+EI:062,Emotional Intelligence,SP,bargaining toward a deal both sides accept,core-emotional-intelligence,later
+EI:008,Emotional Intelligence,PQ,standing up for yourself without attacking,core-emotional-intelligence,planned
+EI:015,Emotional Intelligence,CS,settling disagreements between people,core-emotional-intelligence,planned
+EI:109,Emotional Intelligence,CS,what office politics is,core-emotional-intelligence,planned
+EI:095,Emotional Intelligence,CS,getting past office politics and turf fights,core-emotional-intelligence,planned
+EI:028,Emotional Intelligence,SP,what managing stress involves,core-emotional-intelligence,later
+EI:045,Emotional Intelligence,CS,being a useful member of a team,core-emotional-intelligence,planned
+EI:011,Emotional Intelligence,SP,getting a group to agree,core-emotional-intelligence,later
+EI:059,Emotional Intelligence,SP,keeping teammates motivated,core-emotional-intelligence,later
+EI:009,Emotional Intelligence,CS,what leadership is,core-emotional-intelligence,planned
+EI:131,Emotional Intelligence,CS,what leading ethically means,core-emotional-intelligence,planned
+EI:132,Emotional Intelligence,CS,setting an ethical example for others,core-emotional-intelligence,planned
+EI:063,Emotional Intelligence,CS,deciding what you want to become,core-emotional-intelligence,planned
+EI:133,Emotional Intelligence,CS,getting others excited to act,core-emotional-intelligence,planned
+EI:006,Emotional Intelligence,CS,bending when plans or conditions shift,core-emotional-intelligence,planned
+EI:027,Emotional Intelligence,CS,a drive to set and reach goals,core-emotional-intelligence,planned
+EI:134,Emotional Intelligence,CS,questioning the usual way of doing things,core-emotional-intelligence,planned
+EI:005,Emotional Intelligence,CS,guiding a group through change,core-emotional-intelligence,planned
+EI:060,Emotional Intelligence,CS,rallying people around a common goal,core-emotional-intelligence,planned
+EI:041,Emotional Intelligence,CS,helping someone else improve through coaching,core-emotional-intelligence,planned
+EI:135,Emotional Intelligence,SP,"using authority fairly, not abusing it",core-emotional-intelligence,later
+EI:014,Emotional Intelligence,SP,noticing and rewarding good work,core-emotional-intelligence,later
+EI:036,Emotional Intelligence,PQ,treating everyone with basic respect,core-emotional-intelligence,planned
+EI:037,Emotional Intelligence,CS,building good relationships with coworkers,core-emotional-intelligence,planned
+EI:136,Emotional Intelligence,CS,weighing views that clash with yours,core-emotional-intelligence,planned
+EI:137,Emotional Intelligence,SP,how your actions affect others over time,core-emotional-intelligence,later
+EI:061,Emotional Intelligence,SP,keeping up partnerships with coworkers,core-emotional-intelligence,later
+EI:034,Emotional Intelligence,SP,how internal alliances shape a company,core-emotional-intelligence,later
+EI:064,Emotional Intelligence,SP,what a company's culture is,core-emotional-intelligence,later
+EI:112,Emotional Intelligence,SP,reading and fitting into a company's culture,core-emotional-intelligence,later
+EN:039,Entrepreneurship,SP,what entrepreneurship is,core-foundations,later
+EN:040,Entrepreneurship,SP,what owning and running a business demands,core-foundations,later
+EN:044,Entrepreneurship,SP,doing the right thing as a business owner,core-foundations,later
+EN:041,Entrepreneurship,SP,chances for small firms to sell abroad,core-foundations,later
+FI:058,Financial Analysis,PQ,ways people pay each other,core-financial-analysis,planned
+FI:059,Financial Analysis,PQ,"coins, bills and other kinds of currency",core-financial-analysis,planned
+FI:060,Financial Analysis,PQ,the three jobs money does,core-financial-analysis,planned
+FI:061,Financial Analysis,CS,where people's income and pay come from,core-financial-analysis,planned
+FI:062,Financial Analysis,CS,why a dollar today beats a dollar later,core-financial-analysis,planned
+FI:002,Financial Analysis,CS,what credit is for and why it matters,core-financial-analysis,planned
+FI:063,Financial Analysis,CS,legal duties that come with money products,core-financial-analysis,planned
+FI:270,Financial Analysis,CS,why saving and investing matter,core-financial-analysis,planned
+FI:065,Financial Analysis,CS,choosing money goals for yourself,core-financial-analysis,planned
+FI:066,Financial Analysis,CS,building your own spending plan,core-financial-analysis,planned
+FI:562,Financial Analysis,CS,what you own minus what you owe,core-financial-analysis,planned
+FI:067,Financial Analysis,PQ,taxes people owe and why,core-financial-analysis,planned
+FI:068,Financial Analysis,PQ,reading the lines of a paycheck stub,core-financial-analysis,planned
+FI:560,Financial Analysis,PQ,how to fill out a check,core-financial-analysis,planned
+FI:069,Financial Analysis,PQ,keeping your money paperwork in order,core-financial-analysis,planned
+FI:070,Financial Analysis,PQ,matching your records to the bank's,core-financial-analysis,planned
+FI:567,Financial Analysis,PQ,giving money to good causes,core-financial-analysis,planned
+FI:830,Financial Analysis,CS,handling money accounts on the web safely,core-financial-analysis,planned
+FI:782,Financial Analysis,CS,working out what borrowing really costs,core-financial-analysis,planned
+FI:071,Financial Analysis,CS,smart habits for borrowing,core-financial-analysis,planned
+FI:072,Financial Analysis,CS,checking your credit report for mistakes,core-financial-analysis,planned
+FI:783,Financial Analysis,CS,thinking through money choices carefully,core-financial-analysis,planned
+FI:073,Financial Analysis,CS,keeping thieves from using your identity,core-financial-analysis,planned
+FI:565,Financial Analysis,CS,paying monthly bills on time,core-financial-analysis,planned
+FI:625,Financial Analysis,SP,applying for a personal loan,core-financial-analysis,later
+FI:568,Financial Analysis,CS,keeping what you owe under control,core-financial-analysis,planned
+FI:074,Financial Analysis,CS,filling out a personal tax return,core-financial-analysis,planned
+FI:831,Financial Analysis,CS,ways to pay for college,core-financial-analysis,planned
+FI:569,Financial Analysis,CS,planning money for life after work,core-financial-analysis,planned
+FI:572,Financial Analysis,CS,planning who gets your belongings later,core-financial-analysis,planned
+FI:075,Financial Analysis,CS,kinds of banks and money-service firms,core-financial-analysis,planned
+FI:076,Financial Analysis,CS,what to weigh when picking a bank,core-financial-analysis,planned
+FI:077,Financial Analysis,CS,"kinds of investments, like stocks and bonds",core-financial-analysis,planned
+FI:081,Financial Analysis,CS,how insurance spreads the cost of loss,core-financial-analysis,planned
+FI:571,Financial Analysis,SP,figuring out how much insurance you need,core-financial-analysis,later
+FI:579,Financial Analysis,CS,why businesses need money facts,core-financial-analysis,planned
+FI:085,Financial Analysis,CS,what accounting is and does,core-financial-analysis,planned
+FI:351,Financial Analysis,SP,honesty and ethics in accounting work,core-financial-analysis,later
+FI:352,Financial Analysis,SP,how accountants use technology,core-financial-analysis,later
+FI:353,Financial Analysis,SP,laws that accountants must follow,core-financial-analysis,later
+FI:091,Financial Analysis,SP,what a cash flow statement shows,core-financial-analysis,later
+FI:093,Financial Analysis,SP,what a balance sheet shows,core-financial-analysis,later
+FI:094,Financial Analysis,SP,what an income statement shows,core-financial-analysis,later
+FI:354,Financial Analysis,CS,what finance does for a business,core-financial-analysis,planned
+FI:355,Financial Analysis,SP,honesty and ethics in finance work,core-financial-analysis,later
+FI:356,Financial Analysis,SP,laws that shape finance work,core-financial-analysis,later
+FI:106,Financial Analysis,SP,what budgets are and why firms use them,core-financial-analysis,later
+HR:410,Human Resources Management,CS,what human resources management is and does,core-foundations,planned
+HR:411,Human Resources Management,SP,fair and honest treatment in hr decisions,core-foundations,later
+HR:412,Human Resources Management,SP,how hr departments use technology,core-foundations,later
+HR:360,Human Resources Management,CS,welcoming and settling in a new hire,core-foundations,planned
+MK:001,Marketing,CS,what marketing is and why it matters worldwide,core-foundations,planned
+MK:002,Marketing,CS,the seven jobs marketing does,core-foundations,planned
+MK:014,Marketing,SP,what shapes the way customers buy,core-foundations,later
+MK:015,Marketing,SP,what employees can do to hit company targets,core-foundations,later
+MK:019,Marketing,SP,how a company's moves lead to results,core-foundations,later
+NF:077,Information Management,CS,working out what information you need,core-information-management,planned
+NF:078,Information Management,CS,finding information quickly without wasted effort,core-information-management,planned
+NF:079,Information Management,CS,judging whether a source can be trusted,core-information-management,planned
+NF:278,Information Management,CS,turning facts into a sound conclusion,core-information-management,planned
+NF:080,Information Management,CS,putting what you learned to work,core-information-management,planned
+NF:081,Information Management,CS,saving information so you can find it later,core-information-management,planned
+NF:110,Information Management,CS,what information management is,core-information-management,planned
+NF:111,Information Management,SP,right and wrong in handling information,core-information-management,later
+NF:076,Information Management,SP,laws about collecting and keeping information,core-information-management,later
+NF:003,Information Management,PQ,how technology changes the way businesses run,core-information-management,planned
+NF:083,Information Management,PQ,what information systems do for a business,core-information-management,planned
+NF:084,Information Management,PQ,how hardware and software work together,core-information-management,planned
+NF:085,Information Management,PQ,getting around a computer's operating system,core-information-management,"skip: operating a computer's system software is learned by doing it, and the idea of an operating system is already covered under NF:084"
+NF:086,Information Management,PQ,what the internet is and what it offers,core-information-management,planned
+NF:004,Information Management,PQ,sending and managing email,core-information-management,planned
+NF:005,Information Management,PQ,"calendar, contact and to-do list tools",core-information-management,planned
+NF:006,Information Management,PQ,searching the web well,core-information-management,planned
+NF:007,Information Management,PQ,what a word processor is for,core-information-management,planned
+NF:008,Information Management,PQ,what slide show software is for,core-information-management,planned
+NF:009,Information Management,PQ,what a database program is for,core-information-management,planned
+NF:010,Information Management,PQ,what a spreadsheet is for,core-information-management,planned
+NF:088,Information Management,CS,office suites whose programs share data,core-information-management,"skip: working inside a full office suite needs hands-on practice, and the separate programs are covered by NF:007 to NF:010"
+NF:011,Information Management,CS,shared online tools for working as a team,core-information-management,planned
+NF:042,Information Management,CS,building and publishing a simple web page,core-information-management,skip: building and publishing a web page needs hands-on practice
+NF:215,Information Management,SP,merging many writers' work into one voice,core-information-management,later
+NF:001,Information Management,SP,the kinds of records a business keeps,core-information-management,later
+NF:002,Information Management,SP,keeping customer files accurate and current,core-information-management,later
+NF:013,Information Management,SP,trends shaping business today,core-information-management,later
+NF:014,Information Management,SP,watching company records for useful signals,core-information-management,later
+NF:015,Information Management,SP,scanning the outside world for changes,core-information-management,later
+NF:093,Information Management,SP,reading what statistics really say,core-information-management,later
+NF:216,Information Management,SP,from study results to practical advice,core-information-management,later
+NF:139,Information Management,SP,the basic ideas behind analyzing data,core-information-management,later
+NF:140,Information Management,SP,query and report tools for databases,core-information-management,later
+NF:141,Information Management,SP,pulling answers out of a database,core-information-management,later
+NF:148,Information Management,CS,what data mining is and why businesses use it,core-information-management,planned
+NF:149,Information Management,SP,methods and software used to mine data,core-information-management,later
+NF:150,Information Management,SP,fairness and privacy when mining data,core-information-management,later
+NF:151,Information Management,SP,trying simple data mining methods,core-information-management,later
+NF:152,Information Management,SP,making sense of data mining results,core-information-management,later
+OP:189,Operations,CS,what operations is and what it does,core-operations,planned
+OP:190,Operations,SP,doing the right thing in day-to-day operations,core-operations,later
+OP:191,Operations,SP,how technology helps run daily operations,core-operations,later
+OP:004,Operations,PQ,workplace safety rules businesses must meet,core-operations,planned
+OP:005,Operations,PQ,speaking up when safety rules are broken,core-operations,planned
+OP:006,Operations,PQ,using machines and tools the way you were shown,core-operations,planned
+OP:007,Operations,PQ,everyday habits that prevent injuries,core-operations,planned
+OP:008,Operations,CS,keeping your work area free of hazards,core-operations,planned
+OP:009,Operations,CS,what to do when someone gets hurt,core-operations,planned
+OP:010,Operations,CS,"responding to fires, storms and other emergencies",core-operations,planned
+OP:013,Operations,CS,everyday steps that stop theft and break-ins,core-operations,planned
+OP:152,Operations,CS,sticking to the company's security rules,core-operations,planned
+OP:153,Operations,CS,guarding trade secrets and other company know-how,core-operations,planned
+OP:441,Operations,CS,why customer and company data stays private,core-operations,planned
+OP:064,Operations,CS,"passwords, backups and other data protection habits",core-operations,planned
+OP:158,Operations,SP,what managing a project involves,core-operations,later
+OP:675,Operations,SP,honesty and fairness when running projects,core-operations,later
+OP:519,Operations,CS,"setting a project's goal, tasks and deadlines",core-operations,planned
+OP:520,Operations,CS,tracking a project and fixing slips,core-operations,planned
+OP:521,Operations,CS,judging whether a project met its goal,core-operations,planned
+OP:003,Operations,SP,"people, money and materials a project needs",core-operations,later
+OP:001,Operations,SP,writing a detailed plan for a project,core-operations,later
+OP:002,Operations,SP,charts and software that track a project,core-operations,later
+OP:159,Operations,SP,measuring a finished project's outcomes,core-operations,later
+OP:015,Operations,CS,what purchasing is and what it covers,core-operations,planned
+OP:016,Operations,CS,ordering and reordering goods from suppliers,core-operations,planned
+OP:031,Operations,CS,keeping enough supplies on hand,core-operations,planned
+OP:246,Operations,SP,fair and honest buying practices,core-operations,later
+OP:247,Operations,SP,how buying affects how much gets done,core-operations,later
+OP:160,Operations,SP,asking suppliers for bids and comparing them,core-operations,later
+OP:161,Operations,SP,choosing which supplier to buy from,core-operations,later
+OP:162,Operations,SP,rating how well a supplier delivers,core-operations,later
+OP:017,Operations,CS,how inputs are turned into products,core-operations,planned
+OP:163,Operations,SP,ways to check products for defects,core-operations,later
+OP:164,Operations,SP,applying quality checks in your own job,core-operations,later
+OP:019,Operations,SP,what a workplace that values quality looks like,core-operations,later
+OP:652,Operations,SP,fixing poor quality from a supplier,core-operations,later
+OP:024,Operations,SP,overhead and other day-to-day running costs,core-operations,later
+OP:025,Operations,SP,how each worker helps keep costs down,core-operations,later
+OP:228,Operations,CS,sorting tasks and doing first things first,core-operations,planned
+OP:230,Operations,CS,lining up your tasks with your teammates',core-operations,planned
+OP:196,Operations,SP,working in step with other departments,core-operations,later
+OP:354,Operations,SP,following up on tasks you handed off,core-operations,later
+OP:355,Operations,SP,cutting wasted steps from a process,core-operations,later
+OP:442,Operations,CS,"rules for company tools, vehicles and buildings",core-operations,planned
+OP:443,Operations,CS,the chain of firms behind a product,core-operations,planned
+OP:444,Operations,SP,why supply chain partners gain by cooperating,core-operations,later
+PD:002,Professional Development,PQ,dressing and grooming right for work,core-professional-development,planned
+PD:009,Professional Development,PQ,"working in an orderly, step-by-step way",core-professional-development,planned
+PD:018,Professional Development,CS,setting goals for yourself,core-professional-development,planned
+PD:179,Professional Development,SP,juggling home life and work duties,core-professional-development,later
+PD:250,Professional Development,CS,sticking to your employer's policies and procedures,core-professional-development,planned
+PD:251,Professional Development,CS,behaving the way your workplace requires,core-professional-development,planned
+PD:252,Professional Development,CS,knowing who reports to whom at work,core-professional-development,planned
+PD:254,Professional Development,SP,what a company's goals look like,core-professional-development,later
+PD:255,Professional Development,SP,how each worker helps reach company goals,core-professional-development,later
+PD:126,Professional Development,CS,why coming up with new ideas matters,core-professional-development,planned
+PD:017,Professional Development,CS,how to make a good decision,core-professional-development,planned
+PD:077,Professional Development,CS,steps for solving a problem at work,core-professional-development,planned
+PD:012,Professional Development,SP,using creativity in a way that fits work,core-professional-development,later
+PD:019,Professional Development,SP,managing your time well,core-professional-development,later
+PD:013,Professional Development,PQ,sizing up your own strengths and interests,core-professional-development,planned
+PD:020,Professional Development,PQ,what employers expect from workers,core-professional-development,planned
+PD:021,Professional Development,PQ,legal protections workers have on the job,core-professional-development,planned
+PD:022,Professional Development,CS,where to find facts about careers,core-professional-development,planned
+PD:023,Professional Development,CS,picking a career field to explore first,core-professional-development,planned
+PD:025,Professional Development,CS,kinds of jobs the business world offers,core-professional-development,planned
+PD:066,Professional Development,CS,making a career of running your own business,core-professional-development,planned
+PD:026,Professional Development,PQ,ways to hunt for a job,core-professional-development,planned
+PD:027,Professional Development,PQ,filling in a job application form,core-professional-development,planned
+PD:028,Professional Development,PQ,doing well in a job interview,core-professional-development,planned
+PD:029,Professional Development,CS,the thank-you note after an interview,core-professional-development,planned
+PD:030,Professional Development,CS,the letter that goes with your resume,core-professional-development,planned
+PD:031,Professional Development,CS,putting together a resume,core-professional-development,planned
+PD:037,Professional Development,SP,finding job leads through people you know,core-professional-development,later
+PD:032,Professional Development,PQ,ways to gain experience before a career,core-professional-development,planned
+PD:033,Professional Development,PQ,why workers keep learning throughout a career,core-professional-development,planned
+PD:034,Professional Development,PQ,common paths for moving up at work,core-professional-development,planned
+PD:035,Professional Development,SP,skills that help you get promoted,core-professional-development,later
+PD:036,Professional Development,SP,outside resources for growing in your career,core-professional-development,later
+SM:001,Strategic Management,CS,what management is and what managers do,core-foundations,planned
+SM:100,Strategic Management,SP,forces that shape how managers manage,core-foundations,later
+SM:075,Strategic Management,SP,what risk management is and why businesses do it,core-foundations,later
+SM:076,Strategic Management,SP,sizing up what could go wrong at an event,core-foundations,later
