@@ -2,6 +2,11 @@
 import { describe, expect, it } from "vitest";
 import { BANK, CLUSTERS, CLUSTER_IDS, QUESTIONS, topicsOf } from "@/lib/questions";
 import { DAILY_MIN, countByCluster, dailyEnabled, match, validate } from "@/lib/game-engine";
+import { BMA_EASY } from "@/lib/questions/bank/bma-easy";
+import { ENT_EASY } from "@/lib/questions/bank/ent-easy";
+import { FIN_EASY } from "@/lib/questions/bank/fin-easy";
+import { HT_EASY } from "@/lib/questions/bank/ht-easy";
+import { MKT_EASY } from "@/lib/questions/bank/mkt-easy";
 
 describe("question bank", () => {
   it("has no data problems", () => {
@@ -33,8 +38,12 @@ describe("question bank", () => {
   });
   it("keeps the easy prompts easy: an example on the board, a wide board, plenty of common answers", () => {
     const off: string[] = [];
-    for (const q of QUESTIONS.filter((x) => /E-dd$/.test(x.id))) {
-      const m = /(like ([^()]+))$/.exec(q.q);
+    // chosen by file, not by id: the SPE- prompts in ht.ts also end in "E-" and two digits
+    const easy = [...BMA_EASY, ...ENT_EASY, ...FIN_EASY, ...HT_EASY, ...MKT_EASY];
+    expect(easy.length).toBe(250);
+    for (const q of easy) {
+      if (!/E-\d\d$/.test(q.id)) off.push(q.id + ": an easy prompt's id ends in E- and two digits");
+      const m = /\(like ([^()]+)\)$/.exec(q.q);
       const example = m ? match(q, m[1]) : null;
       if (!example || example[1] > 2) off.push(q.id + ": the example is not a common answer on the board");
       if (q.diff !== 1 || !q.since) off.push(q.id + ": must be difficulty 1 with a start day");
