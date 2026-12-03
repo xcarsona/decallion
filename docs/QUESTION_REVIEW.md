@@ -671,3 +671,47 @@ For a person to decide:
 - Easy versions of older prompts, which may feel like repeats in a mixed round: HTE-28 and MKTE-26 with BCM-08;
   HTE-30 with HT-08; HTE-42 with LDG-10; HTE-41 with TRV-01; MKTE-13 with PROM-01; MKTE-45 with MKR-01;
   ENTE-37 with SBM-05; ENTE-40 with SBM-01; BMAE-46 with ECO-06.
+
+## Answers added to existing boards for the event guides (3 December 2026)
+
+While an AI agent played a first-year member reading the Principles of Marketing guide, it typed answers that the
+guide's cards teach but that these older boards did not accept. The site owner approved adding them. An answer was
+added as an alias only where it means the same thing as the row it joins; a correct answer that is a different thing
+became a new row. No existing row's display text or level was changed, and no daily round changes. The additions
+were made by AI and the two new rows were checked by a second AI agent; no person has reviewed them.
+
+| Prompt | Row | Aliases added |
+|---|---|---|
+| BMAE-18 | Interrupting | interrupting them; interrupt them |
+| BMAE-29 | Someone not doing their part | people dont do their share; not doing their share; people not doing their share; someone not doing their share |
+| BMAE-35 | Please | be polite |
+| BMAE-46 | There is not enough of it | theres not a lot of it; there is not a lot of it; theres not enough of it; not a lot of it |
+| BCM-08 | Do not interrupt | dont interrupt; dont interrupt them ("not interrupting" was already there) |
+| ENT-09 | Job creation | they make jobs; make jobs; making jobs; they create jobs |
+| ENTE-26 | Greet them warmly | greet them when they walk in; greet them at the door; say hi when they walk in |
+| ENTE-33 | Keeping promises | do what you say; do what you say you will; doing what you say you will ("doing what you say" was already there) |
+| FINE-27 | Not sharing your PIN | never share your pin; never sharing your pin |
+| FINE-43 | Health | your health; my health |
+| FRN-09 | Unlimited liability | you can lose your savings; lose your savings; you could lose your savings |
+| HRM-07 | Recruiting | hiring people; hiring workers |
+| HTE-32 | Say you will find out | offer to find out |
+| OPM-08 | Place the order | order the stuff; order it; order the supplies |
+
+New rows:
+
+- BMAE-39 (something people do in a meeting): **Arriving on time**, level 4. Aliases: be on time; arrive on time; show
+  up on time; come on time; being on time; get there on time; get there early; arrive early.
+- ENTE-33 (what makes customers trust a small business owner): **Treating every customer the same**, level 4. Aliases:
+  treating everyone the same; treat everyone the same; treats everyone the same; treating everyone equally; treat
+  everyone equally; treating all customers the same; treats every customer the same. The older row "Fair prices"
+  still holds the aliases "fair", "being fair" and "fairness", so a player who types those is scored on prices.
+
+Missed answers that were not added, because they do not mean the same as any row and no new row was clearly right:
+
+- FINE-32 "dont spend it all" (not the same as not spending more than you earn).
+- HRM-05 "paycheck" (a paycheck carries pay; it is not a form of pay).
+- ENTE-33 "giving correct change".
+- BMAE-36 "contact list" (not verified as a gap).
+
+POB-02 already accepted "distribution" under Channel management and already had a Financing row, so nothing was
+needed there.
