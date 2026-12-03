@@ -1,7 +1,8 @@
 /* Decallion question bank. Data only: add, edit or remove prompts in lib/questions/bank/ and no game code needs
    to change. Two files per career cluster: the main list, and <cluster>-easy.ts with
    prompts a first-year member can answer from daily life (each ends with one example answer). A third file,
-   <cluster>-guides.ts, holds the prompts written for the event guides.
+   <cluster>-guides.ts, holds the prompts written for the event guides. Those are not part of this bank: the guides
+   load them (lib/guides/prompts.ts) and the game does not, unless a prompt is promoted (bank/promoted.ts).
 
    id       unique id (topic prefix + number)
    cluster  bma, ent, fin, ht or mkt (see clusters.ts). Must match the file the prompt is in.
@@ -22,19 +23,15 @@
 import type { ClusterChoice, ClusterId, Question } from "@/types";
 import { BMA } from "./bank/bma";
 import { BMA_EASY } from "./bank/bma-easy";
-import { BMA_GUIDES } from "./bank/bma-guides";
 import { ENT } from "./bank/ent";
 import { ENT_EASY } from "./bank/ent-easy";
-import { ENT_GUIDES } from "./bank/ent-guides";
 import { FIN } from "./bank/fin";
 import { FIN_EASY } from "./bank/fin-easy";
-import { FIN_GUIDES } from "./bank/fin-guides";
 import { HT } from "./bank/ht";
 import { HT_EASY } from "./bank/ht-easy";
-import { HT_GUIDES } from "./bank/ht-guides";
 import { MKT } from "./bank/mkt";
 import { MKT_EASY } from "./bank/mkt-easy";
-import { MKT_GUIDES } from "./bank/mkt-guides";
+import { PROMOTED } from "./bank/promoted";
 import { CLUSTER_IDS } from "./clusters";
 import { UNIT_TAGS } from "./units";
 
@@ -51,13 +48,16 @@ function tagged(list: Question[]): Question[] {
   });
 }
 
-/* The order is part of how a daily round is drawn: the main list, then the easy prompts, then the guide prompts. */
+/** The promoted guide prompts of one cluster, in the order they were promoted. */
+const promoted = (c: ClusterId) => PROMOTED.filter((q) => q.cluster === c);
+
+/* The order is part of how a daily round is drawn: the main list, then the easy prompts, then promoted guide prompts. */
 export const BANK: Record<ClusterId, Question[]> = {
-  bma: tagged([...BMA, ...BMA_EASY, ...BMA_GUIDES]),
-  ent: tagged([...ENT, ...ENT_EASY, ...ENT_GUIDES]),
-  fin: tagged([...FIN, ...FIN_EASY, ...FIN_GUIDES]),
-  ht: tagged([...HT, ...HT_EASY, ...HT_GUIDES]),
-  mkt: tagged([...MKT, ...MKT_EASY, ...MKT_GUIDES]),
+  bma: tagged([...BMA, ...BMA_EASY, ...promoted("bma")]),
+  ent: tagged([...ENT, ...ENT_EASY, ...promoted("ent")]),
+  fin: tagged([...FIN, ...FIN_EASY, ...promoted("fin")]),
+  ht: tagged([...HT, ...HT_EASY, ...promoted("ht")]),
+  mkt: tagged([...MKT, ...MKT_EASY, ...promoted("mkt")]),
 };
 export const QUESTIONS: Question[] = CLUSTER_IDS.flatMap((c) => BANK[c]);
 

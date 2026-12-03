@@ -11,11 +11,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { EVENTS } from "@/lib/events/registry";
-import { FORMAT_PROMPTS } from "@/lib/guides/format-prompts";
+import { GUIDE_PROMPTS } from "@/lib/guides/prompts";
 import { isExample } from "@/lib/guides/types";
 import { UNITS } from "@/lib/guides/units";
-import { QUESTIONS } from "@/lib/questions";
-import { GUIDES_SINCE } from "@/lib/questions/bank/since";
+import { PROMOTED } from "@/lib/questions/bank/promoted";
 import bma from "@/lib/questions/defs/bma.json";
 import ent from "@/lib/questions/defs/ent.json";
 import fin from "@/lib/questions/defs/fin.json";
@@ -55,7 +54,7 @@ function guideTexts(): [string, string][] {
     }
   }
   const defs: Record<string, Record<string, string>> = { ...bma, ...ent, ...fin, ...ht, ...mkt, ...guide };
-  for (const q of [...QUESTIONS.filter((p) => p.since === GUIDES_SINCE), ...FORMAT_PROMPTS]) {
+  for (const q of [...GUIDE_PROMPTS, ...PROMOTED]) {
     out.push([`${q.id} prompt`, q.q], [`${q.id} why`, q.why]);
     for (const row of q.a) out.push([`${q.id} answer`, row[0]]);
     for (const [answer, text] of Object.entries(defs[q.id] ?? {})) out.push([`${q.id} definition of ${answer}`, text]);

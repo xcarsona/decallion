@@ -33,7 +33,7 @@ export const unit: GuideUnit = {
     },
     {
       "title": "Cash: money you can spend today",
-      "text": "Cash is the money a business can spend right now, in the register and in the bank. Cash flow is cash coming in and going out. Profit and cash are not the same. Even a profitable shop runs out of cash if a big bill lands in a slow week. So owners keep a cash cushion. Startup money often comes from personal savings, friends and family, or a bank loan, which must be repaid with interest, a fee for borrowing.",
+      "text": "Cash is the money a business can spend right now, in the register and in the bank. Cash flow is cash coming in and going out. Profit and cash are not the same. A profitable shop can run out of cash if a big bill lands in a slow week. So owners keep a cash cushion. Startup money often comes from personal savings, friends and family, or a bank loan, which must be repaid with interest, a fee for borrowing.",
       "codes": []
     },
     {

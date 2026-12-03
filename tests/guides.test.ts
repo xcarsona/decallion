@@ -21,7 +21,7 @@ import { ENT_GUIDES } from "@/lib/questions/bank/ent-guides";
 import { FIN_GUIDES } from "@/lib/questions/bank/fin-guides";
 import { HT_GUIDES } from "@/lib/questions/bank/ht-guides";
 import { MKT_GUIDES } from "@/lib/questions/bank/mkt-guides";
-import { GUIDES_SINCE } from "@/lib/questions/bank/since";
+import { PROMOTED } from "@/lib/questions/bank/promoted";
 import guideDefs from "@/lib/questions/defs/guide.json";
 import { UNIT_TAGS } from "@/lib/questions/units";
 import fixture from "./fixtures/daily-rounds.json";
@@ -173,7 +173,7 @@ describe("guide prompts", () => {
     expect(NEW_BANK.length).toBeGreaterThan(0);
     for (const q of NEW_BANK) {
       check(q, 20, 6);
-      if (q.since !== GUIDES_SINCE) off.push(`${q.id}: must use GUIDES_SINCE`);
+      if (q.since !== undefined) off.push(`${q.id}: a guide-only prompt has no start day (see bank/promoted.ts)`);
     }
     for (const q of FORMAT_PROMPTS) {
       check(q, 12, 4);
@@ -182,23 +182,29 @@ describe("guide prompts", () => {
     expect(off).toEqual([]);
     expect(validate(ALL_PROMPTS)).toEqual([]);
   });
-  it("keeps the new bank prompts last in each cluster and the format prompts out of the bank", () => {
-    for (const c of CLUSTER_IDS) {
-      const firstNew = BANK[c].findIndex((q) => q.since === GUIDES_SINCE);
-      if (firstNew >= 0) expect(BANK[c].slice(firstNew).every((q) => q.since === GUIDES_SINCE), c).toBe(true);
-    }
+  it("keeps the guide prompts out of the bank, and a promoted one last in its cluster with a start day", () => {
     const banked = new Set(QUESTIONS.map((q) => q.id));
-    expect(GUIDE_PROMPTS.filter((q) => banked.has(q.id))).toEqual([]);
+    expect(GUIDE_PROMPTS.filter((q) => banked.has(q.id)).map((q) => q.id)).toEqual([]);
+    expect(GUIDE_PROMPTS.length).toBe(NEW_BANK.length + FORMAT_PROMPTS.length);
     expect(ALL_PROMPTS.length).toBe(QUESTIONS.length + GUIDE_PROMPTS.length);
+    // a promoted prompt is in the game from its start day: it has one, it sits after the older prompts of its
+    // cluster, and it has left the guides file
+    const guideOnly = new Set(GUIDE_PROMPTS.map((q) => q.id));
+    expect(PROMOTED.filter((q) => !q.since || !q.units?.length || guideOnly.has(q.id)).map((q) => q.id)).toEqual([]);
+    for (const c of CLUSTER_IDS) {
+      const mine = PROMOTED.filter((q) => q.cluster === c).map((q) => q.id);
+      expect(BANK[c].slice(BANK[c].length - mine.length).map((q) => q.id), c).toEqual(mine);
+    }
   });
   it("keeps every new prompt out of the daily rounds until its start day", () => {
     const fresh = new Set([...NEW_BANK, ...GUIDE_PROMPTS].map((q) => q.id));
     for (const day of FIXTURE_DAYS) expect([...dailyIds(QUESTIONS, day)].filter((id) => fresh.has(id)), String(day)).toEqual([]);
   });
-  it("defines every answer of the format prompts, with nothing left over", () => {
+  it("defines every answer of the guide prompts, with nothing left over", () => {
     const defs = guideDefs as Record<string, Record<string, string>>;
-    expect(Object.keys(defs).sort()).toEqual(FORMAT_PROMPTS.map((q) => q.id).sort());
-    for (const q of FORMAT_PROMPTS) {
+    const mine = [...GUIDE_PROMPTS, ...PROMOTED];
+    expect(Object.keys(defs).sort()).toEqual(mine.map((q) => q.id).sort());
+    for (const q of mine) {
       expect(Object.keys(defs[q.id]).sort(), q.id).toEqual(q.a.map((r) => r[0]).sort());
       for (const [answer, text] of Object.entries(defs[q.id])) {
         expect(text.length, `${q.id} ${answer}`).toBeGreaterThanOrEqual(25);
@@ -276,8 +282,8 @@ describe("event test", () => {
     expect(eventRound([], PMK)).toEqual([]);
   });
   it("leaves the daily rounds as they were", () => {
-    // the fixture test pins them; here, the same rounds come out whether or not the guide prompts are in the bank
-    const before = QUESTIONS.filter((q) => q.since !== GUIDES_SINCE);
+    // the fixture test pins them; here, the same rounds come out with or without any promoted guide prompts
+    const before = QUESTIONS.filter((q) => !PROMOTED.includes(q));
     for (const day of FIXTURE_DAYS.slice(-3)) {
       for (const cluster of ["all", ...CLUSTER_IDS] as const) {
         expect(dailyRound(QUESTIONS, cluster, day).map((q) => q.id)).toEqual(dailyRound(before, cluster, day).map((q) => q.id));

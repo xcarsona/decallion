@@ -167,3 +167,21 @@ An AI-run test compared every card, prompt, definition and review record with DE
 - Not added: "hire less workers" (the student's other miss on SEN-02). The game forgives small typing slips, so that alias would also take "hire more workers", which is the opposite answer.
 - Two existing boards rejected answers the cards teach: ENTE-40 "ran out of cash" and ENT-02 "borrow money from your parents". Where the answer means the same as a row already on the board it was added there as an alias; see docs/QUESTION_REVIEW.md.
 - Not changed: the student found card 3 a vocabulary list, card 4 crowded, and "supplier" and "license or permit" unexplained; break-even point and cash flow were expected to be forgotten.
+
+After the owner's review (checkpoint C):
+
+- Card 5: the owner changed "runs out of cash" to "can run out of cash". "Even" was dropped from the start of the sentence to keep the card at 80 words. The sentence now reads "A profitable shop can run out of cash if a big bill lands in a slow week." A fact-checking agent then checked it; its note is at the end of this record.
+- SBM-07 (an existing board): by the owner's decision "slow sales" was added as an alias of Changing customer tastes and "bad weather" as an alias of Natural disaster. No row was added.
+
+## Fact re-check of card 5 after the owner's review (a different AI agent)
+
+- Sentence: "A profitable shop can run out of cash if a big bill lands in a slow week."
+- Result: supported
+- Sources:
+  - AccountingTools, "How a profitable business can run out of cash" — https://www.accountingtools.com/articles/how-a-profitable-business-can-run-out-of-cash
+  - OpenStax, Principles of Accounting Vol. 1, "16.1 Explain the Purpose of the Statement of Cash Flows" — https://openstax.org/books/principles-financial-accounting/pages/16-1-explain-the-purpose-of-the-statement-of-cash-flows
+  - Iowa State University Extension (Ag Decision Maker), "Understanding Cash Flow Analysis" — https://www.extension.iastate.edu/agdm/wholefarm/html/c3-14.html
+  - OpenStax, Entrepreneurship, "9.2 Special Funding Strategies" — https://openstax.org/books/entrepreneurship/pages/9-2-special-funding-strategies
+  - U.S. Small Business Administration, "Manage your finances" — https://www.sba.gov/business-guide/manage-your-business/manage-your-finances
+- Notes: The sources agree that profit and cash are measured differently and that timing is the reason: money can go out (bills, rent, payroll, big purchases) before money from sales comes in, so a business that is profitable overall can still be short of cash at a given moment. Only the AccountingTools page says outright that a profitable business can run out of cash; the OpenStax, Iowa State and SBA pages support the pieces (profit differs from cash because of timing; a cash budget shows shortfall periods; a business with more bills than money faces hard choices) without using those words. The sentence is a fair plain-language version for a ninth-grader and fits the sentences before and after it; "run out of cash" here means a temporary shortfall, not that the shop must close, which the "cash cushion" sentence makes clear. No change needed. Pages that would not open and are not cited: a SCORE article (403), a BDC article (404) and one business.gov.au page (404); a second business.gov.au page opened but said nothing on this point.
+- How it was checked: the agent read each page through a tool that summarises it, so it saw a paraphrase, not the page's own text. AccountingTools is a commercial reference site and is the only source that states the claim outright.

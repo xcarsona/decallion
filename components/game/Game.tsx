@@ -19,7 +19,6 @@ import { useToday } from "@/components/ui/useToday";
 import { eventByCode } from "@/lib/events/registry";
 import { STRIKES, buildRound, dailyEnabled, dailyIds, dayKey, eventRound, match, prevDayKey } from "@/lib/game-engine";
 import { pathFor } from "@/lib/guides/path";
-import { ALL_PROMPTS } from "@/lib/guides/prompts";
 import { saveTest, unitsToRevisit } from "@/lib/guides/progress";
 import { ALL_CLUSTERS, CLUSTER_IDS, QUESTIONS, clusterInfo } from "@/lib/questions";
 import { appendRound, makeRound } from "@/lib/log";
@@ -43,6 +42,9 @@ function soundPref(): boolean {
 export interface EventPlay {
   code: string;
   shared: boolean;
+  /** What the test draws from: the bank plus the guide-only prompts. The page that runs the test passes them in, so
+      the home page never loads them. */
+  prompts: Question[];
 }
 
 /* Owns the round state and the flow between screens. Rules live in lib/, drawing in scene.ts.
@@ -159,7 +161,7 @@ export default function Game({ event: play }: { event?: EventPlay } = {}) {
     const day = dayKey(); // read now: the page may have been open since before midnight
     if (m === "event" && !event) return;
     // an event test never uses a prompt from one of today's daily rounds, whose boards are still sealed
-    const next = m === "event" ? eventRound(ALL_PROMPTS, event!, { day: shared ? day : undefined, avoid: dailyIds(QUESTIONS, day) }) : buildRound(QUESTIONS, m === "practice" ? { mode: m, cluster, clusters: setup.clusters, diff: setup.diff } : { mode: m, cluster, seed: day });
+    const next = m === "event" ? eventRound(play!.prompts, event!, { day: shared ? day : undefined, avoid: dailyIds(QUESTIONS, day) }) : buildRound(QUESTIONS, m === "practice" ? { mode: m, cluster, clusters: setup.clusters, diff: setup.diff } : { mode: m, cluster, seed: day });
     if (!next.length) {
       setShort(m === "event");
       return goHome();

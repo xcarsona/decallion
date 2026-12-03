@@ -14,7 +14,7 @@ export default function PrivacyPage() {
 
       <h3>Saved on your device</h3>
       <p>Your stats, training log, study list, event guide progress, sound setting, the leaderboard tab you last opened and the last leaderboard name you used are saved in this browser only. They are not sent anywhere.</p>
-      <p>You can erase your stats and log on the <Link href="/log">Log</Link> page your study list on the <Link href="/study">Study</Link> page, and your guide progress on any <Link href="/guides">event guide</Link>. Clearing this site&apos;s data in your browser settings erases all of it.</p>
+      <p>You can erase your stats and log on the <Link href="/log">Log</Link> page, your study list on the <Link href="/study">Study</Link> page, and your guide progress on any <Link href="/guides">event guide</Link>. Clearing this site&apos;s data in your browser settings erases all of it.</p>
 
       <h3>The leaderboard</h3>
       <p>Posting a score is optional. If you post one, the display name you type, your score, the level of each answer, the date and the cluster are stored on the server and shown publicly, along with the time the score was posted, which sets the order of tied scores.</p>

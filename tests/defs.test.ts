@@ -5,6 +5,7 @@ import type { Definitions } from "@/lib/questions/defs";
 import bma from "@/lib/questions/defs/bma.json";
 import ent from "@/lib/questions/defs/ent.json";
 import fin from "@/lib/questions/defs/fin.json";
+import guide from "@/lib/questions/defs/guide.json";
 import ht from "@/lib/questions/defs/ht.json";
 import mkt from "@/lib/questions/defs/mkt.json";
 import { norm } from "@/lib/game-engine";
@@ -19,7 +20,8 @@ describe("answer definitions", () => {
       const defs = DEFS[c];
       const problems: string[] = [];
       for (const q of BANK[c]) {
-        const forPrompt = defs[q.id];
+        // a promoted guide prompt keeps its definitions in guide.json
+        const forPrompt = defs[q.id] ?? (guide as Definitions)[q.id];
         if (!forPrompt) {
           problems.push(`${q.id}: no definitions for this prompt`);
           continue;

@@ -720,7 +720,7 @@ needed there.
 
 The same thing happened while AI agents fact-checked and tried the guides for Principles of Hospitality and Tourism,
 Finance, Business Management and Administration, and Entrepreneurship: the cards teach an answer in words these
-older boards did not accept. Under the same rule as above, 51 aliases were added on 22 boards, each only where it means the
+older boards did not accept. Under the same rule as above, 53 aliases were added on 22 boards, each only where it means the
 same thing as the row it joins. No row was added, and no existing row's display text or level was changed. The
 additions were made by AI; no person has reviewed them.
 
@@ -735,6 +735,8 @@ additions were made by AI; no person has reviewed them.
 | SBM-07 | Equipment breakdown | broken equipment; equipment can break down; equipment breaks down |
 | SBM-07 | Supplier failure | supplier fails to deliver; supplier does not deliver |
 | SBM-07 | Cash flow shortage | ran out of cash; cash runs short |
+| SBM-07 | Changing customer tastes | slow sales (added on the owner's decision after review) |
+| SBM-07 | Natural disaster | bad weather (added on the owner's decision after review) |
 | SBM-01 | Cash flow problems | ran out of cash; no cash |
 | SBM-09 | Flyers | hand out flyers |
 | SBM-09 | Signage | put up a sign |
@@ -763,8 +765,6 @@ additions were made by AI; no person has reviewed them.
 
 Answers the cards teach that were **not** added, because they do not mean the same thing as any row:
 
-- SBM-07 "slow sales" and "bad weather": correct risks, but no row on the board is the same thing. The owner decides
-  whether to add rows.
 - ENTE-47 "costs go up": true, but wider than the row "Supplies cost more".
 - ENTE-04 "bank loan": a way to get start-up money, not the same thing as the row "Start-up money".
 - ENTE-43 "slow sales", "a supplier fails to deliver", "a new competitor": not things that go wrong on a busy day.
@@ -778,11 +778,10 @@ Answers the cards teach that were **not** added, because they do not mean the sa
 
 The five Principles guides (PMK, PHT, PFN, PBM, PEN) added 67 prompts, each written for one guide unit.
 
-- 56 are in the bank (`lib/questions/bank/<cluster>-guides.ts`). They carry one `since` day, set in
-  `lib/questions/bank/since.ts`, so no daily round before that day changes. Practice, Unlimited and the guides use
-  them already.
-- 11 are about how a role-play runs (`lib/guides/format-prompts.ts`). They are used by the guides only and never
-  appear in a daily, Practice or Unlimited round.
+- 56 were written for the units (`lib/questions/bank/<cluster>-guides.ts`). They are guide-only: guide pages and the
+  event test load them, the home page does not, and they are not in Daily, Practice or Unlimited. So no daily round
+  changes. `lib/questions/bank/promoted.ts` says how to put one in the game later, with a `since` day.
+- 11 are about how a role-play runs (`lib/guides/format-prompts.ts`). They are guide-only too.
 
 How they were checked, all by AI agents: one agent wrote a unit's cards and prompts; a second checked every row and
 definition against public sources and listed loose aliases for removal; an originality test compared everything
@@ -791,15 +790,19 @@ prompt without seeing the board. A difficulty 1 prompt has to accept 9 of the 10
 record for each unit, including every round that failed and what was changed, is in `docs/guide-review/<unit>.md`.
 **No person has read these prompts yet.**
 
-For a person to decide (each is also in the reader's packet for its event):
+Decided by the site owner after the review (the reader's packets still carry the questions for the advisor):
 
-- The game forgives small typing slips, so a few wrong answers one or two letters from a right one get a "Did you
-  mean" offer: SPB-01 "fake notes" (take notes); SHT-01 "hide menus" (give menus); SHT-02 "banker" (baker);
-  SEN-02 "lose customers" (more customers) and "lose sales" (more sales). The aliases were kept because the right
-  answers are common.
-- SPB-01 has a "Making coffee" row. SFN-01 counts "Insurance broker" and "Nurse case manager" as jobs at an insurance
-  company. SHT-01 has "Roll silverware" and "Wipe menus clean" rows that no opened source confirmed.
-- SHT-02 and card 4 of the hospitality unit name bartender and bars without naming alcohol.
+- Kept: the "Making coffee" row on SPB-01; the "Nurse case manager" row on SFN-01; the "Roll silverware" and "Wipe
+  menus clean" rows on SHT-01, for which the owner supplied two sources that no agent has opened
+  (https://pos.toasttab.com/blog/on-the-line/how-to-run-a-restaurant-host-stand and
+  https://www.webstaurantstore.com/article/672/server-sidework.html).
+- SFN-01 was reworded to "Name a job in the insurance business (like agent)", because an insurance broker works at
+  a brokerage, not at an insurance company. The row stays.
+- Bartender and bars on SHT-02 and the hospitality unit's card 4 are fine as written.
+- No change now to two matching problems; they are written up in `docs/MATCHER_FOLLOWUP.md`. A few wrong answers one
+  or two letters from a right one get a "Did you mean" offer: SPB-01 "fake notes" (take notes); SHT-01 "hide menus"
+  (give menus); SHT-02 "banker" (baker); SEN-02 "lose customers" (more customers) and "lose sales" (more sales). And
+  "-ing" is not forgiven on verbs such as roll, call and sell, so both forms are on these boards by hand.
 - An answer that names two rows at once ("money coming in and going out", "smile and say hi") earns nothing.
 
 | Prompt | Cluster | Difficulty | Text | Rows | Unit |
@@ -808,7 +811,7 @@ For a person to decide (each is also in the reader's packet for its event):
 | SMK-02 | mkt | 2 | Name something a store's buyer thinks about when choosing products to sell (like price) | 24 | `set-pmk` |
 | SHT-01 | ht | 1 | Name something a restaurant host does (like seat guests) | 26 | `set-pht` |
 | SHT-02 | ht | 1 | Name a job on a cruise ship (like captain) | 30 | `set-pht` |
-| SFN-01 | fin | 2 | Name a job at an insurance company (like agent) | 25 | `set-pfn` |
+| SFN-01 | fin | 2 | Name a job in the insurance business (like agent) | 25 | `set-pfn` |
 | SFN-02 | fin | 2 | Name something a bookkeeper keeps track of for a business (like sales) | 27 | `set-pfn` |
 | SPB-01 | bma | 1 | Name a task an office assistant does during the workday (like answering phones) | 31 | `set-pbm` |
 | SPB-02 | bma | 1 | Name a job in a warehouse or factory (like forklift driver) | 29 | `set-pbm` |
@@ -860,14 +863,14 @@ For a person to decide (each is also in the reader's packet for its event):
 | OPG-02 | bma | 1 | Name a habit that helps prevent accidents at work (like wiping up spills) | 31 | `core-operations` |
 | PDG-01 | bma | 2 | Name a step in making a good decision (like listing your options) | 29 | `core-professional-development` |
 | PDG-02 | bma | 1 | Name a way to learn about a career that interests you (like asking a school counselor) | 28 | `core-professional-development` |
-| RPF-01 | guides only | 2 | Name something to write in your notes during role-play preparation time (like key points) | 20 | `fmt-roleplay` |
-| RPF-02 | guides only | 1 | Name a way to open a role-play with your judge (like a handshake) | 17 | `fmt-roleplay` |
-| RPF-03 | guides only | 1 | Name something a judge notices about how you speak or act (like eye contact) | 23 | `fmt-roleplay` |
-| RPF-04 | guides only | 2 | Name something to do when a judge asks a question you cannot answer (like pause and think) | 20 | `fmt-roleplay` |
-| RPF-05 | guides only | 1 | Name a habit that can leave a bad impression on a role-play judge (like reading from notes) | 27 | `fmt-roleplay` |
-| RPF-06 | guides only | 2 | Name a way to tie an idea to the business in your situation (like giving an example) | 19 | `fmt-roleplay` |
-| RPF-07 | guides only | 2 | Name something to do just before your preparation time ends (like reread the indicators) | 19 | `fmt-roleplay` |
-| RPF-08 | guides only | 1 | Name a way to end a role-play well (like thanking the judge) | 20 | `fmt-roleplay` |
-| RPF-09 | guides only | 1 | Name a way to practice role-plays at home (like using a timer) | 26 | `fmt-roleplay` |
-| RPF-10 | guides only | 1 | Name a word or phrase that moves you to your next point (like next) | 19 | `fmt-roleplay` |
-| RPF-11 | guides only | 2 | Name something to look for when you first read your situation (like your role) | 18 | `fmt-roleplay` |
+| RPF-01 | bma | 2 | Name something to write in your notes during role-play preparation time (like key points) | 20 | `fmt-roleplay` |
+| RPF-02 | bma | 1 | Name a way to open a role-play with your judge (like a handshake) | 17 | `fmt-roleplay` |
+| RPF-03 | bma | 1 | Name something a judge notices about how you speak or act (like eye contact) | 23 | `fmt-roleplay` |
+| RPF-04 | bma | 2 | Name something to do when a judge asks a question you cannot answer (like pause and think) | 20 | `fmt-roleplay` |
+| RPF-05 | bma | 1 | Name a habit that can leave a bad impression on a role-play judge (like reading from notes) | 27 | `fmt-roleplay` |
+| RPF-06 | bma | 2 | Name a way to tie an idea to the business in your situation (like giving an example) | 19 | `fmt-roleplay` |
+| RPF-07 | bma | 2 | Name something to do just before your preparation time ends (like reread the indicators) | 19 | `fmt-roleplay` |
+| RPF-08 | bma | 1 | Name a way to end a role-play well (like thanking the judge) | 20 | `fmt-roleplay` |
+| RPF-09 | bma | 1 | Name a way to practice role-plays at home (like using a timer) | 26 | `fmt-roleplay` |
+| RPF-10 | bma | 1 | Name a word or phrase that moves you to your next point (like next) | 19 | `fmt-roleplay` |
+| RPF-11 | bma | 2 | Name something to look for when you first read your situation (like your role) | 18 | `fmt-roleplay` |

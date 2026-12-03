@@ -151,3 +151,9 @@ An AI-run test compared every card, prompt, definition and review record with DE
 - SFN-02, Expenses: added "how much they spent". SFN-02, Money customers owe: added "what people owe them", "what people owe it", "what customers owe them" and "who owes them money". The student's two misses were among these.
 - Two existing boards rejected answers the cards teach: FINE-24 "takes your deposit" (card 2 says a teller takes deposits) and FIN-10 "pay the workers" (card 4 teaches payroll). Both mean the same as a row already on the board and were added there as aliases; see docs/QUESTION_REVIEW.md.
 - Not changed: the student found cards 1, 3 and 4 list-heavy, did not follow "a covered loss" on card 5, and expected to forget underwriter, auditor, mutual fund and bond. These changes were not tried again by a student.
+
+After the owner's review (checkpoint C):
+
+- SFN-01 now reads "Name a job in the insurance business (like agent)". The fact-check had pointed out that a broker works at a brokerage, not at an insurance company; the owner reworded the prompt and kept the row.
+- Nurse case manager: kept, by the owner's decision.
+- The prompt's new wording was not tried again by a student agent.

@@ -239,3 +239,10 @@ After the learn check:
 - SHT-01, Hand out menus: added "give kids crayons", the one answer the student missed. It was not tried again.
 - Not changed: after reading card 6 the student typed "smile and say hi" for the greeting prompt HTE-27 and got no credit, because the answer names two rows at once (Smile, Say hello). The game takes one answer at a time. "greet with a smile" was added to the Smile row.
 - Not changed: the student could not tell fast casual from casual dining on card 4, found cards 2 and 3 list-heavy, and said both new prompts were answered from daily life: the cards say little about what a host does and nothing about cruise ship jobs.
+
+After the owner's review (checkpoint C):
+
+- Roll silverware and Wipe menus clean (SHT-01): kept, by the owner's decision. The fact-checking agent could not open a source for either. The owner supplied these two, which no agent has opened:
+  - https://pos.toasttab.com/blog/on-the-line/how-to-run-a-restaurant-host-stand
+  - https://www.webstaurantstore.com/article/672/server-sidework.html
+- Bartender and bars (card 4 and SHT-02): fine as written, by the owner's decision. The question stays in the reader's packet.

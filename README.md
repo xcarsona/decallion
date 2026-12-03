@@ -82,8 +82,10 @@ read the guide, "Written with AI and not yet checked by an advisor." Only a pers
 | `lib/events/` | The registry of DECA events, the rules each event family shares, and the Core blueprint |
 | `lib/guides/units/` | The lesson cards, one file per unit. Data only |
 | `lib/guides/` | The path of units for an event, the checkpoint and event-test draws, and saved progress |
-| `lib/questions/bank/<cluster>-guides.ts` | Prompts written for the guides. They carry `units` and one `since` day (`bank/since.ts`) |
+| `lib/questions/bank/<cluster>-guides.ts` | Prompts written for the guides. Guide pages and the event test load them; the home page and the game modes do not |
+| `lib/questions/bank/promoted.ts` | Guide prompts that have been put in the game as well, each with a `since` day. Empty for now |
 | `lib/guides/format-prompts.ts` | Prompts about how a role-play runs. Used by the guides only, never in a game round |
+| `lib/questions/defs/guide.json` | The definitions for all of the guide prompts |
 | `lib/questions/units.ts` | Which older prompts belong to which unit |
 | `docs/guide-review/` | A reader's packet per event (`PMK.md` and so on) and the record of the AI review of every unit |
 
@@ -195,6 +197,12 @@ Give a new prompt `since: 20261201` (the day after you will deploy it, as a numb
 forward from the first day, so a prompt with no `since` reshuffles every earlier day and changes today's round for
 people already playing it. With `since`, the prompt joins the daily rotation from that day and nothing before it
 moves. Practice and Unlimited use it straight away. Do not delete a prompt or change its id for the same reason.
+
+A prompt in `<cluster>-guides.ts` is used by the event guides only: it is not in Daily, Practice or Unlimited, and
+the home page does not download it. To put one in the game as well, cut its entry from that file, paste it at the
+end of `lib/questions/bank/promoted.ts` and give it a `since` day. Its definitions stay where they are
+(`lib/questions/defs/guide.json`) and the guides go on using it. `npm test` fails if a promoted prompt has no
+`since` day or is still in a guides file.
 
 ## Known limits
 

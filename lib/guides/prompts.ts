@@ -1,12 +1,19 @@
-/* The prompts the guides draw on: the whole bank plus the format unit's guide-only prompts, and how a unit's
-   checkpoint is drawn from them. */
+/* The prompts the guides draw on: the whole bank plus the guide-only prompts, and how a unit's checkpoint is drawn
+   from them. Importing this file loads every guide prompt and its accepted phrasings, so only guide pages, the event
+   test, the training log and the study list import it. The home page and the game modes do not. */
 import { FORMAT_PROMPTS } from "./format-prompts";
 import { twins } from "@/lib/game-engine";
 import { QUESTIONS } from "@/lib/questions";
+import { BMA_GUIDES } from "@/lib/questions/bank/bma-guides";
+import { ENT_GUIDES } from "@/lib/questions/bank/ent-guides";
+import { FIN_GUIDES } from "@/lib/questions/bank/fin-guides";
+import { HT_GUIDES } from "@/lib/questions/bank/ht-guides";
+import { MKT_GUIDES } from "@/lib/questions/bank/mkt-guides";
 import type { Question } from "@/types";
 
-/** Prompts used by the guides only. They are never in a daily, unlimited or practice round. */
-export const GUIDE_PROMPTS: Question[] = FORMAT_PROMPTS;
+/** Prompts used by the guides only: those written for the units, then those about how a role-play runs. They are
+    never in a daily, unlimited or practice round. */
+export const GUIDE_PROMPTS: Question[] = [...BMA_GUIDES, ...ENT_GUIDES, ...FIN_GUIDES, ...HT_GUIDES, ...MKT_GUIDES, ...FORMAT_PROMPTS];
 /** Every prompt a guide, the training log or the study list may need to look up. */
 export const ALL_PROMPTS: Question[] = [...QUESTIONS, ...GUIDE_PROMPTS];
 

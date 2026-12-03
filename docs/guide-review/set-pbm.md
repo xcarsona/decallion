@@ -126,3 +126,7 @@ An AI-run test compared every card, prompt, definition and review record with DE
 - Card 1: "running behind its product" became "running behind the scenes", because the student did not follow the first wording.
 - SPB-01, Typing documents: added the aliases "type stuff up", "typing stuff up" and "type up stuff". "typing stuff up" was the one answer the student missed.
 - Not changed: the student found cards 4 to 6 samey and said the warehouse and factory prompt (SPB-02) is answered from daily life, not from the cards. Both prompts had already passed, and these changes were not tried again by a student.
+
+After the owner's review (checkpoint C):
+
+- Making coffee (SPB-01): kept, by the owner's decision.
