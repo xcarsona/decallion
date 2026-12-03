@@ -77,7 +77,7 @@ Every guide page says "Unofficial study aid. Not affiliated with or endorsed by 
 read the guide, "Written with AI and not yet checked by an advisor." Only a person who has read a guide may set
 `reviewedBy` for its event in `lib/events/registry.ts`; nothing else removes the second line. The five Principles
 guides were read by a DECA chapter advisor in December 2026 (recorded on the site owner's word; the advisor is not
-named), so their pages say "Written with AI and read by a DECA chapter advisor." instead.
+named), so their pages say "Read by a DECA chapter advisor." instead.
 
 | Path | What it is |
 |---|---|

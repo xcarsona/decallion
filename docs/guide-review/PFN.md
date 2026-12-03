@@ -21,7 +21,7 @@ worked examples, which are set in banks, credit unions, tax offices and insuranc
 
 ## What has been checked so far, and by whom
 
-The checks below were all done by AI agents. On 3 December 2026 the site owner reported that a DECA chapter advisor had read all five guides and found them good. The advisor is not named, at the owner's choice. The AI agents did not see that review; what follows is the record of their own checks. The guide pages now say "Written with AI and read by a DECA chapter advisor."
+The checks below were all done by AI agents. On 3 December 2026 the site owner reported that a DECA chapter advisor had read all five guides and found them good. The advisor is not named, at the owner's choice. The AI agents did not see that review; what follows is the record of their own checks. The guide pages now say "Read by a DECA chapter advisor."
 
 - **Facts.** A second agent checked the first unit's 7 cards and its 2 new game prompts (SFN-01, SFN-02) against public
   sources, and checked that the 16 existing prompts attached to the unit can be answered from the cards. It marked
