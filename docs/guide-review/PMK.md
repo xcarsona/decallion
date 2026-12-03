@@ -81,7 +81,7 @@ Marketing is everything a business does to learn what its customers want and get
 
 **Card 2: The seven marketing functions** (MK:002)
 
-Marketing work is often sorted into seven functions. Marketing-information management is gathering facts about customers. Market planning is choosing which customers to aim at and how to reach them. Product/service management is deciding what to sell. Pricing is setting what to charge. Channel management is getting products to where buyers are. Promotion is telling people about the product. Selling is helping a customer decide to buy. Many marketing jobs focus on one or two of these.
+DECA groups marketing into seven functions. Marketing-information management is gathering facts about customers. Market planning is choosing which customers to aim at. Product/service management is deciding what to sell. Pricing is setting what to charge. Channel management is getting products to buyers. Promotion is telling people about the product. Selling is helping a customer decide to buy. Other textbooks and sites list financing and distribution in place of market planning and channel management. Most jobs focus on one or two.
 
 **Card 3: Jobs that get the word out**
 
@@ -531,7 +531,7 @@ Marketing is everything a business does to learn what customers want, create it,
 
 **Card 4: The seven marketing functions** (MK:002)
 
-Marketing work is often sorted into seven functions. Marketing-information management is gathering facts about customers. Market planning is choosing which customers to aim at and how to reach them. Product/service management is deciding what to sell. Pricing is setting what to charge. Channel management is getting products to where buyers are. Promotion is telling people about the product. Selling is helping a customer decide to buy.
+DECA groups marketing into seven functions. Marketing-information management is gathering facts about customers. Market planning is choosing which customers to aim at. Product/service management is deciding what to sell. Pricing is setting what to charge. Channel management is getting products to buyers. Promotion is telling people about the product. Selling is helping a customer decide to buy. Other textbooks and sites list financing and distribution in place of market planning and channel management.
 
 **Card 5: What managers do** (SM:001)
 
@@ -553,7 +553,7 @@ You will be able to walk into a role-play knowing your role, how to use the prep
 
 **Card 1: What a role-play is**
 
-A DECA Principles event has two parts: a multiple-choice exam, then a role-play. For the role-play, someone hands you a business situation to read. It comes with a list of indicators. An indicator is a short statement of one thing you must show you can explain or do. You do not see the indicators ahead of time. After the preparation time, you meet a judge and respond to the situation out loud.
+A DECA Principles event has two parts: a multiple-choice exam, then a role-play. In the role-play part, someone hands you a business situation with a list of indicators. An indicator is a statement of one thing you must show you can explain or do. You do not see them beforehand. DECA's student guide on DECA Direct says they all come from one instructional area, a topic such as customer relations. After preparation time, you respond out loud to a judge.
 
 **Card 2: Who you are and who the judge is**
 
@@ -582,6 +582,17 @@ Afterward, the judge fills in an evaluation form. The score covers how you handl
 Key terms: The indicators; The judge's role; Definitions; Give an example; Reason out loud; Breaking character.
 
 ## Open questions from the AI review
+
+### Points the site owner asked to have flagged for you
+
+- **How a role-play works, card 1.** The card says, on the strength of DECA's student guide on DECA Direct
+  (https://www.decadirect.org/articles/a-student-guide-to-mastering-decas-role-plays), that the indicators of a
+  Principles role-play all come from one instructional area. The 2026-27 guidelines do not say this. Is it still true?
+- **The seven marketing functions** (units 1 and 14). The cards present the list as DECA's grouping and add that
+  other textbooks and sites list financing and distribution in place of market planning and channel management.
+  Tell us if your classroom materials use a different list.
+- **Impressions and the score** (How a role-play works). The game prompt about habits that leave a bad impression
+  says dress and small habits are not scored items. Tell us if judges where you compete are told otherwise.
 
 ### Marketing jobs and what marketers do (`set-pmk`)
 - The list of seven marketing functions (cards 2 and 7, and card 4 of core-foundations) could not be supported by two independent non-DECA sources; it is kept because it must match the POB-02 board. A human should confirm this is acceptable.

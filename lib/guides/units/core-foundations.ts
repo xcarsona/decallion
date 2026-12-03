@@ -30,7 +30,7 @@ export const unit: GuideUnit = {
     },
     {
       "title": "The seven marketing functions",
-      "text": "Marketing work is often sorted into seven functions. Marketing-information management is gathering facts about customers. Market planning is choosing which customers to aim at and how to reach them. Product/service management is deciding what to sell. Pricing is setting what to charge. Channel management is getting products to where buyers are. Promotion is telling people about the product. Selling is helping a customer decide to buy.",
+      "text": "DECA groups marketing into seven functions. Marketing-information management is gathering facts about customers. Market planning is choosing which customers to aim at. Product/service management is deciding what to sell. Pricing is setting what to charge. Channel management is getting products to buyers. Promotion is telling people about the product. Selling is helping a customer decide to buy. Other textbooks and sites list financing and distribution in place of market planning and channel management.",
       "codes": [
         "MK:002"
       ]

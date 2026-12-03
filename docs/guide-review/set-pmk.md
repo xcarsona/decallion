@@ -94,3 +94,8 @@ Checked by `tests/originality.test.ts` on a machine that holds DECA's guidelines
   - Surveys and focus groups are how you learn what customers are after
   - Sellers suggest an add-on, like a case with a phone or socks with shoes
   - There are seven marketing functions, but only about three by name (pricing, promotion, selling)
+
+## Changes made after the first learn check
+
+Made after the owner answered the open questions (edits by AI; no person has read the result).
+- The seven marketing functions are now presented as DECA's own grouping, sourced to DECA's Marketing indicator list, because two independent non-DECA sources for exactly this list could not be found. The card adds that other textbooks and sites list financing and distribution in place of market planning and channel management.

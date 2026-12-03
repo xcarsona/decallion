@@ -9,7 +9,7 @@ export const unit: GuideUnit = {
   "cards": [
     {
       "title": "What a role-play is",
-      "text": "A DECA Principles event has two parts: a multiple-choice exam, then a role-play. For the role-play, someone hands you a business situation to read. It comes with a list of indicators. An indicator is a short statement of one thing you must show you can explain or do. You do not see the indicators ahead of time. After the preparation time, you meet a judge and respond to the situation out loud.",
+      "text": "A DECA Principles event has two parts: a multiple-choice exam, then a role-play. In the role-play part, someone hands you a business situation with a list of indicators. An indicator is a statement of one thing you must show you can explain or do. You do not see them beforehand. DECA's student guide on DECA Direct says they all come from one instructional area, a topic such as customer relations. After preparation time, you respond out loud to a judge.",
       "codes": []
     },
     {

@@ -66,7 +66,11 @@ describe("guide units", () => {
           const words = wordCount(v.text);
           if (words > 80 || words < 20) off.push(`${u.id} card ${i + 1}: ${words} words`);
           if (/!/.test(v.text)) off.push(`${u.id} card ${i + 1}: exclamation mark`);
-          if (u.kind !== "format" && /\bDECA\b/.test(v.title + v.text)) off.push(`${u.id} card ${i + 1}: a lesson card does not mention DECA`);
+          // One exception, decided by the site owner: the seven marketing functions (MK:002) are DECA's own grouping,
+          // and other sources list them differently, so that card must say whose list it is.
+          const decaList = !isExample(card) && card.codes.includes("MK:002") && /^DECA groups marketing into seven functions\./.test(v.text);
+          if (u.kind !== "format" && !decaList && /\bDECA\b/.test(v.title + v.text)) off.push(`${u.id} card ${i + 1}: a lesson card does not mention DECA`);
+          if (decaList && /\bDECA\b/.test(v.text.slice(4))) off.push(`${u.id} card ${i + 1}: DECA is named once, as the owner of the list`);
           // the numbers of an event (minutes, indicators, points) are shown from lib/events, never written on a card
           if (u.kind === "format" && /\d/.test(v.title + v.text)) off.push(`${u.id} card ${i + 1}: a digit on a format card`);
         }
