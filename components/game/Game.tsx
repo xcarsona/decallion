@@ -5,6 +5,7 @@ import { ClusterPicker } from "./ClusterPicker";
 import { EndView } from "./EndView";
 import { Hud, type Pip } from "./Hud";
 import { Intro } from "./Intro";
+import { Landing } from "./Landing";
 import { ModePicker } from "./ModePicker";
 import { PracticeSetup } from "./PracticeSetup";
 import { PromptView } from "./PromptView";
@@ -26,7 +27,7 @@ import { LEVELS, LEVEL_KEYS, pointsFor } from "@/lib/scoring";
 import { countsNow, load, markDailyStarted, record, snapshot, subscribe, type RecordOutcome } from "@/lib/stats";
 import type { ClusterChoice, LogEntry, Mode, PracticeSetup as Setup, Question } from "@/types";
 
-type View = "clusters" | "modes" | "setup" | "ready" | "intro" | "play" | "climb" | "reveal" | "end";
+type View = "landing" | "clusters" | "modes" | "setup" | "ready" | "intro" | "play" | "climb" | "reveal" | "end";
 type Panel = "help" | "review" | null;
 
 function soundPref(): boolean {
@@ -53,7 +54,7 @@ export interface EventPlay {
 export default function Game({ event: play }: { event?: EventPlay } = {}) {
   const router = useRouter();
   const event = play ? eventByCode(play.code) : undefined;
-  const home: View = event ? "ready" : "clusters";
+  const home: View = event ? "ready" : "landing";
   const screenRef = useRef<HTMLDivElement>(null);
   const skyRef = useRef<HTMLCanvasElement>(null);
   const uiRef = useRef<HTMLCanvasElement>(null);
@@ -125,7 +126,7 @@ export default function Game({ event: play }: { event?: EventPlay } = {}) {
   }, []);
 
   // the chosen cluster tints the screen and the elevator; the cluster picker itself stays neutral
-  const chosen = view === "clusters" ? null : cluster;
+  const chosen = view === "clusters" || view === "landing" ? null : cluster;
   const guideHref = event ? `/guides/${event.code.toLowerCase()}` : "/";
   const tint = chosen ? clusterInfo(chosen).color : ALL_CLUSTERS.color;
   useEffect(() => {
@@ -286,6 +287,7 @@ export default function Game({ event: play }: { event?: EventPlay } = {}) {
           </div>
         </div>
         <Hud shown={shown} pips={pips} label={label} cluster={chosen} />
+        {view === "landing" && <Landing onPlay={() => { scene.current?.select(); setView("clusters"); }} />}
         {view === "clusters" && <ClusterPicker focus={backFrom} onPick={pick} />}
         {view === "modes" && (
           <ModePicker cluster={cluster} stats={stats} today={today} yesterday={yesterday} onStart={start} onPractice={() => setView("setup")} onBack={() => { setBackFrom(cluster); setView("clusters"); }} />

@@ -144,13 +144,40 @@ export function createScene(screen: HTMLElement, sky: HTMLCanvasElement, ui: HTM
       [784, 988, 1175, 1568, 1976].forEach((f, i) => tone(f, 0.3, i * 0.12));
     } else if (score >= 300) burst(fxX, fxY, 50, LEVELS[5].color, 1.2);
   }
-  function building(b: Building, base: number, fill: string, win: string | null) {
+  /** One building. `t` is the drawing clock in ms: about one window in six switches on and off at its own slow pace,
+      and a tall building carries a red beacon that blinks. With the clock stopped (reduced motion) nothing changes. */
+  function building(b: Building, base: number, fill: string, win: string | null, t: number) {
     g.fillStyle = fill;
     g.fillRect(b.x, base - b.h, b.w, b.h + 4);
-    if (!win) return;
     const r = rng(b.seed);
+    if (b.h > 150 && Math.sin(t / 520 + (b.seed % 7)) > 0.2) {
+      g.fillStyle = "#e0607f";
+      g.fillRect(b.x + b.w / 2 - 2, base - b.h - 6, 4, 4);
+    }
+    if (!win) return;
     g.fillStyle = win;
-    for (let y = base - b.h + 8; y < base - 8; y += 12) for (let x = b.x + 6; x < b.x + b.w - 8; x += 10) if (r() < 0.42) g.fillRect(x, y, 4, 6);
+    for (let y = base - b.h + 8; y < base - 8; y += 12) {
+      for (let x = b.x + 6; x < b.x + b.w - 8; x += 10) {
+        const lit = r() < 0.42, ph = r();
+        const on = ph < 0.17 ? Math.sin(t / (2600 + ph * 30000) + ph * 90) > (lit ? -0.4 : 0.55) : lit;
+        if (on) g.fillRect(x, y, 4, 6);
+      }
+    }
+  }
+  /** Traffic along the street at the foot of the near skyline: pairs of headlights one way, tail lights the other. */
+  function traffic(base: number, t: number) {
+    if (!t) return;
+    for (let i = 0; i < 7; i++) {
+      const right = i % 2 === 0;
+      const speed = 0.05 + ((i * 37) % 11) * 0.006;
+      const span = W + 120;
+      const p = ((t * speed + i * 263) % span + span) % span;
+      const x = right ? p - 60 : W + 60 - p;
+      const y = base + (right ? 5 : 10);
+      g.fillStyle = right ? "#eef3fb" : "#e0607f";
+      g.fillRect(x, y, 3, 2);
+      g.fillRect(x + (right ? -9 : 9), y, 2, 2);
+    }
   }
 
   function frame(now: number) {
@@ -235,14 +262,15 @@ export function createScene(screen: HTMLElement, sky: HTMLCanvasElement, ui: HTM
     // skyline and ground
     const baseFar = cy + 52 + alt * PPU * 0.6, base = Y(0);
     if (baseFar - 240 < H) {
-      for (const b of far) if (b.x < W) building(b, baseFar, "#0b2152", null);
+      for (const b of far) if (b.x < W) building(b, baseFar, "#0b2152", null, t);
       g.fillStyle = "#0b2152";
       g.fillRect(0, baseFar, W, H);
     }
     if (base - 180 < H) {
-      for (const b of near) if (b.x < W) building(b, base, "#061533", "rgba(242,193,78,.55)");
+      for (const b of near) if (b.x < W) building(b, base, "#061533", "rgba(242,193,78,.55)", t);
       g.fillStyle = "#061533";
       g.fillRect(0, base, W, H);
+      traffic(base, t);
     }
     // altitude ruler on the right edge, drawn sharp on the overlay canvas
     u.setTransform(DPR, 0, 0, DPR, 0, 0);
