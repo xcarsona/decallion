@@ -715,3 +715,61 @@ Missed answers that were not added, because they do not mean the same as any row
 
 POB-02 already accepted "distribution" under Channel management and already had a Financing row, so nothing was
 needed there.
+
+### More aliases for the other four Principles guides (3 December 2026)
+
+The same thing happened while AI agents fact-checked and tried the guides for Principles of Hospitality and Tourism,
+Finance, Business Management and Administration, and Entrepreneurship: the cards teach an answer in words these
+older boards did not accept. Under the same rule as above, 51 aliases were added on 22 boards, each only where it means the
+same thing as the row it joins. No row was added, and no existing row's display text or level was changed. The
+additions were made by AI; no person has reviewed them.
+
+| Prompt | Row | Aliases added |
+|---|---|---|
+| ENT-07 | Being your own boss | your own boss |
+| ENT-07 | Creative freedom | using your own idea; use your own idea |
+| ENT-08 | Financial risk | chance of losing your own money |
+| SUP-02 | Licenses and permits | license or permit |
+| SUP-02 | Inventory | first inventory |
+| SBM-05 | Payroll | worker pay; workers pay |
+| SBM-07 | Equipment breakdown | broken equipment; equipment can break down; equipment breaks down |
+| SBM-07 | Supplier failure | supplier fails to deliver; supplier does not deliver |
+| SBM-07 | Cash flow shortage | ran out of cash; cash runs short |
+| SBM-01 | Cash flow problems | ran out of cash; no cash |
+| SBM-09 | Flyers | hand out flyers |
+| SBM-09 | Signage | put up a sign |
+| ENTE-40 | Ran out of money | ran out of cash; out of cash |
+| ENTE-40 | Too much competition | new competitor |
+| ENTE-40 | Too few customers | slow sales |
+| ENTE-43 | Grill or fryer breaks | equipment breaks down |
+| ENTE-38 | Word of mouth | ask customers to tell their friends; ask happy customers to tell their friends |
+| ENT-02 | Friends and family | borrow money from your parents; borrow from your parents; borrow from parents |
+| FINE-24 | Deposit money | takes your deposit; take your deposit; taking deposits |
+| FIN-10 | Payroll | pay the workers; paying the workers; paying workers |
+| HTE-24 | Bring the right meal | fix the problem |
+| HTE-24 | Thank them for their patience | thank the guest |
+| HTE-24 | Tell the manager | ask a manager |
+| LDG-08 | Changing linens and towels | restock towels; change sheets and pillowcases |
+| LDG-04 | Answering guest questions | guest questions |
+| LDG-04 | Storing luggage | store bags |
+| HTE-23 | Hold their bags | store bags |
+| HTE-23 | A text when the room is ready | a text |
+| HTE-32 | Be honest | do not guess |
+| HTE-32 | Take them to someone who knows | find someone who can |
+| HT-05 | Involve a manager | find someone who can; find someone who can fix it |
+| HTE-41 | See famous sights | see attractions |
+| HTE-31 | Let me get my manager | let me ask a manager |
+| HTE-27 | Smile | greet with a smile |
+
+Answers the cards teach that were **not** added, because they do not mean the same thing as any row:
+
+- SBM-07 "slow sales" and "bad weather": correct risks, but no row on the board is the same thing. The owner decides
+  whether to add rows.
+- ENTE-47 "costs go up": true, but wider than the row "Supplies cost more".
+- ENTE-04 "bank loan": a way to get start-up money, not the same thing as the row "Start-up money".
+- ENTE-43 "slow sales", "a supplier fails to deliver", "a new competitor": not things that go wrong on a busy day.
+- HTE-24 "find someone who can": not an answer to that prompt.
+- HT-03 "travel" and "attractions and events": the first is circular and the second names two rows; the guide card
+  was changed to say "transportation" instead.
+- HT-09 "store their bags" and "text when the room is ready": courtesies, not ways of making amends.
+- ENTE-38 "tell their friends" on its own: "tell friends" already belongs to the row "Ask friends and family".
