@@ -3,7 +3,7 @@
 Unit `core-information-management`. 7 cards, 4 existing prompts tagged, 7 new prompts (NFG-01, NFG-02, NFG-03, NFG-04, NFG-05, NFG-06, NFG-07), 11 prompts at difficulty 1 or 2.
 
 Every pass below was done by an AI agent. The cards were written by one agent, checked for facts and alignment by a
-second, and tried by a third playing a first-year member. **No person has read this unit yet.** Sources listed are
+second, and tried by a third playing a first-year member. **When this record was made, no person had read this unit.** On 3 December 2026 the site owner reported that a DECA chapter advisor had read all five guides and found them good. The advisor is not named, at the owner's choice. The AI agents did not see that review; what follows is the record of their own checks. Sources listed are
 pages the checking agent opened; where it could not open two sources for a card or a board, that is said plainly.
 
 ## Pass 1: facts

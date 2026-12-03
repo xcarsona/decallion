@@ -16,7 +16,8 @@ export default function GuidesPage() {
         <h2>Event guides</h2>
         <p>A guide is a path of short units for one DECA event. Read a unit&apos;s cards, clear its three-prompt checkpoint, then take an event test to see what to review.</p>
         <p className="mute">The guides are written for first-year members and follow the {SEASON} season.</p>
-        <GuideNotice />
+        {/* the list speaks for every guide on it: it says "read" only when all of them have been */}
+        <GuideNotice event={GUIDE_EVENTS.every((e) => e.reviewedBy === GUIDE_EVENTS[0]?.reviewedBy) ? GUIDE_EVENTS[0] : undefined} />
       </section>
       <section className="card">
         <h3>Ready now</h3>

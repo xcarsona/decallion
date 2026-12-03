@@ -3,7 +3,7 @@
 Unit `core-foundations`. 7 cards, 11 existing prompts tagged, 2 new prompts (BIZ-01, BIZ-02), 13 prompts at difficulty 1 or 2.
 
 Every pass below was done by an AI agent. The cards were written by one agent, checked for facts and alignment by a
-second, and tried by a third playing a first-year member. **No person has read this unit yet.** In 2 places a reviewer's or student's phrase was reworded because five words in a row happened to match a DECA document; the meaning is unchanged. Sources listed are
+second, and tried by a third playing a first-year member. **When this record was made, no person had read this unit.** On 3 December 2026 the site owner reported that a DECA chapter advisor had read all five guides and found them good. The advisor is not named, at the owner's choice. The AI agents did not see that review; what follows is the record of their own checks. In 2 places a reviewer's or student's phrase was reworded because five words in a row happened to match a DECA document; the meaning is unchanged. Sources listed are
 pages the checking agent opened; where it could not open two sources for a card or a board, that is said plainly.
 
 ## Pass 1: facts

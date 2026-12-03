@@ -2,7 +2,7 @@
 
 Each of the thirteen shared units and the role-play unit has one worked example. In this guide it is set in
 small owner-run businesses. One AI agent wrote these fourteen versions and a second checked them against the Marketing
-versions and against public sources. **No person has read them yet, and no agent playing a student has tried them.**
+versions and against public sources. **When this record was made, no person had read them. No agent playing a student has tried them.** On 3 December 2026 the site owner reported that a DECA chapter advisor had read all five guides and found them good. The advisor is not named, at the owner's choice. The AI agents did not see that review; what follows is the record of their own checks.
 
 The checking agent did not edit the examples: where it says "change recommended", the change was made afterwards, so
 a sentence or business name quoted below may no longer be in the guide. Every business name is invented.

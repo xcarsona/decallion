@@ -50,10 +50,12 @@ describe("event registry", () => {
       for (const area of e.districtAreas) expect(Object.keys(CORE_DISTRICT).some((a) => sameArea(a, area)), e.code + " " + area).toBe(true);
     }
   });
-  it("has shipped only the five wave 1 guides and marked nothing as read by a person yet", () => {
+  it("has shipped only the five wave 1 guides, each read by an advisor on the owner's word", () => {
     // Update this test when a wave ships. `reviewedBy` is only ever set by a person.
     expect(EVENTS.filter((e) => e.guide).map((e) => e.code)).toEqual(["PMK", "PHT", "PFN", "PBM", "PEN"]);
-    expect(EVENTS.filter((e) => e.reviewedBy).map((e) => e.code)).toEqual([]);
+    // recorded on 3 December 2026 at the owner's instruction; a guide that has not shipped is never marked as read
+    expect(EVENTS.filter((e) => e.reviewedBy).map((e) => e.code)).toEqual(["PMK", "PHT", "PFN", "PBM", "PEN"]);
+    expect(EVENTS.filter((e) => e.reviewedBy && !e.guide)).toEqual([]);
   });
   it("finds an event by code in any case", () => {
     expect(eventByCode("pmk")?.name).toBe("Principles of Marketing");

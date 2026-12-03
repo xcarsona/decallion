@@ -1,7 +1,7 @@
 # Reader's packet: Hospitality and Tourism Principles guide (PHT)
 
 This packet is for the person who checks the guide before students rely on it: a DECA advisor or an experienced
-competitor. Until someone has read it, every guide page says "Written with AI and not yet checked by an advisor."
+competitor. It was written before anyone had read the guide.
 
 The guide has fifteen units. Thirteen of them (the Business Administration Core) and the unit on how a role-play
 works are shared with the Principles of Marketing guide, and their cards are in [PMK.md](PMK.md). Two things are
@@ -21,7 +21,7 @@ worked examples, which are set in hotels, restaurants and travel businesses.
 
 ## What has been checked so far, and by whom
 
-All of it by AI agents, none of it by a person.
+The checks below were all done by AI agents. On 3 December 2026 the site owner reported that a DECA chapter advisor had read all five guides and found them good. The advisor is not named, at the owner's choice. The AI agents did not see that review; what follows is the record of their own checks. The guide pages now say "Written with AI and read by a DECA chapter advisor."
 
 - **Facts.** A second agent checked the first unit's 7 cards and its 2 new game prompts (SHT-01, SHT-02) against public
   sources, and checked that the 24 existing prompts attached to the unit can be answered from the cards. It marked

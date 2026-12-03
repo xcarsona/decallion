@@ -103,6 +103,12 @@ const TOPICS: Record<string, string> = {
 /* The events whose guide has shipped. */
 const GUIDES = new Set(["PMK", "PHT", "PFN", "PBM", "PEN"]);
 
+/* Who has read each guide. Set only on the word of a person who has read it, never by the AI that wrote it.
+   3 December 2026: the site owner reported that their chapter's advisor read all five guides and found them good.
+   The advisor is not named, at the owner's choice. */
+const ADVISOR = "a DECA chapter advisor";
+const REVIEWED_BY: Record<string, string> = { PMK: ADVISOR, PHT: ADVISOR, PFN: ADVISOR, PBM: ADVISOR, PEN: ADVISOR };
+
 export const EVENTS: DecaEvent[] =ROWS.map(([code, name, family, cluster, exam, pathway, districtAreas, slug]) => ({
   code,
   name,
@@ -116,6 +122,7 @@ export const EVENTS: DecaEvent[] =ROWS.map(([code, name, family, cluster, exam, 
   ...(TOPICS[code] ? { topic: TOPICS[code] } : {}),
   decaUrl: BASE + slug,
   guide: GUIDES.has(code),
+  ...(REVIEWED_BY[code] ? { reviewedBy: REVIEWED_BY[code] } : {}),
 }));
 
 /** The event with this code, in any letter case, or undefined. */
