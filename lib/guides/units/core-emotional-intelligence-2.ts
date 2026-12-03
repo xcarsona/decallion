@@ -53,6 +53,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "The free-latte problem at Tall Heron Coffee",
           "text": "Marco works at Tall Heron Coffee, a coffee cart. His best friend asks for a free latte. This is an ethical dilemma: a hard choice where two values, loyalty to a friend and honesty toward his employer, pull in opposite directions. No posted rule covers it, which is common at work. Marco stays calm, lists his options, and thinks about who each one affects. Giving away drinks is taking from the owner, so he pays for the latte himself."
+        },
+        "bma": {
+          "title": "The free-printing problem at Thistlecombe Accounting",
+          "text": "Marco works at Thistlecombe Accounting. His best friend asks him to print flyers free on the office printer. This is an ethical dilemma: a hard choice where two values, loyalty to a friend and honesty toward his employer, pull in opposite directions. No posted rule covers it, which is common at work. Marco stays calm, lists his options, and thinks about who each one affects. Free printing is taking from the owner, so he pays a copy shop himself."
+        },
+        "ent": {
+          "title": "The free-donut problem at Mossgate Donuts",
+          "text": "Jamal works the counter at Mossgate Donuts. His best friend asks for a free donut. This is an ethical dilemma: a hard choice where two values, loyalty to a friend and honesty toward his employer, pull in opposite directions. No posted rule covers it, which is common at work. Jamal stays calm, lists his options, and thinks about who each one affects. Giving away donuts is taking from the owner, so he pays for the donut himself."
+        },
+        "fin": {
+          "title": "The copy-fee problem at Pennywhistle Tax Service",
+          "text": "Omar works at Pennywhistle Tax Service, which charges a fee for printed copies. His best friend asks him to skip it. This is an ethical dilemma: a hard choice where two values, loyalty to a friend and honesty toward his employer, pull in opposite directions. No posted rule mentions friends, which is common at work. Omar stays calm, lists his options, and thinks about who each affects. Skipping the fee is taking from the owner, so he pays it himself."
+        },
+        "ht": {
+          "title": "The free-pancakes problem at Tindle's Pancake House",
+          "text": "Omar is a server at Tindle's Pancake House. His best friend asks for a free stack of pancakes. This is an ethical dilemma: a hard choice where two values, loyalty to a friend and honesty toward his employer, pull in opposite directions. No posted rule covers it, which is common at work. Omar stays calm, lists his options, and thinks about who each one affects. Giving away food is taking from the owner, so he pays for the pancakes himself."
         }
       },
       "codes": [

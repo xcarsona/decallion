@@ -54,6 +54,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "Leo's first day at Juniper Street Sports",
           "text": "On Leo's first day at Juniper Street Sports, his manager, Ms. Ortiz, greets him by name. Settling in a new worker is called onboarding. It starts with orientation on day one. She gives him a tour and introduces his coworkers. She hands him a name badge, his schedule and the employee handbook, a booklet of store rules. He fills out paperwork. Then she pairs him with Mia, an experienced worker. A good start helps Leo feel welcome and learn faster."
+        },
+        "bma": {
+          "title": "Mei's first day at Birchlow Payroll Services",
+          "text": "On Mei's first day at Birchlow Payroll Services, her supervisor, Mr. Daniels, greets her by name. Settling in a new worker is called onboarding. It starts with orientation on day one. He gives her a tour and introduces her coworkers. He hands her a name badge, her schedule and the employee handbook, a booklet of company rules. She fills out paperwork. Then he pairs her with Ruth, an experienced worker. A good start helps Mei feel welcome and learn faster."
+        },
+        "ent": {
+          "title": "Mateo's first day at Barnswallow Bagels",
+          "text": "On Mateo's first day at Barnswallow Bagels, the owner, Ms. Chen, greets him by name. Settling in a new worker is called onboarding. It starts with orientation on day one. She gives him a tour and introduces his coworkers. She hands him a name badge, his schedule and the employee handbook, a booklet of shop rules. He fills out paperwork. Then she pairs him with Ruth, an experienced worker. A good start helps Mateo feel welcome and learn faster."
+        },
+        "fin": {
+          "title": "Sam's first day at Alderfen Insurance Agency",
+          "text": "On Sam's first day at Alderfen Insurance Agency, his manager, Mr. Reyes, greets him by name. Settling in a new worker is called onboarding. It starts with orientation on day one. He gives Sam a tour and introduces his coworkers. He hands him a name badge, his schedule and the employee handbook, a booklet of office rules. Sam fills out paperwork. Then he pairs Sam with Tori, an experienced worker. A good start helps Sam feel welcome and learn faster."
+        },
+        "ht": {
+          "title": "Sara's first day at Coralwick Resort",
+          "text": "On Sara's first day at Coralwick Resort, her manager, Mr. Chen, greets her by name. Settling in a new worker is called onboarding. It starts with orientation on day one. He gives her a tour and introduces her coworkers. He hands her a name badge, her schedule and the employee handbook, a booklet of resort rules. She fills out paperwork. Then he pairs her with Diego, an experienced worker. A good start helps Sara feel welcome and learn faster."
         }
       },
       "codes": [

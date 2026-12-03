@@ -297,7 +297,7 @@ A clear spoken message is easy to hear and easy to follow. Say your main point f
 
 **Card 5: Good questions, honest answers** (CO:058, CO:060)
 
-An open question cannot be answered with just yes or no. It often starts with what, how or why, and it gets people to explain. A closed question has a short answer, such as yes, no or a number. Use it to check a fact. When someone asks you a question, be honest and get to the point. If you do not know the answer, say so and offer to find out.
+An open question cannot be answered with just yes or no. It often starts with what, how or why, and it gets people to explain. A closed question has a short answer, such as yes, no or a number. Use it to check a fact. When someone asks you a question, be honest and get to the point. If you are not sure of the answer, say so and offer to find out.
 
 **Card 6: Speaking up in a group** (CO:053, CO:061)
 

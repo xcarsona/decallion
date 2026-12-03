@@ -2,6 +2,10 @@
    engine uses lib/guides/path.ts (ids only) instead. */
 import type { GuideUnit } from "../types";
 import { unit as setPmk } from "./set-pmk";
+import { unit as setPht } from "./set-pht";
+import { unit as setPfn } from "./set-pfn";
+import { unit as setPbm } from "./set-pbm";
+import { unit as setPen } from "./set-pen";
 import { unit as coreEmotionalIntelligence1 } from "./core-emotional-intelligence-1";
 import { unit as coreEmotionalIntelligence2 } from "./core-emotional-intelligence-2";
 import { unit as coreEmotionalIntelligence3 } from "./core-emotional-intelligence-3";
@@ -17,7 +21,7 @@ import { unit as coreCustomerRelations } from "./core-customer-relations";
 import { unit as coreFoundations } from "./core-foundations";
 import { unit as fmtRoleplay } from "./fmt-roleplay";
 
-export const UNITS: GuideUnit[] = [setPmk, coreEmotionalIntelligence1, coreEmotionalIntelligence2, coreEmotionalIntelligence3, coreFinancialAnalysis1, coreFinancialAnalysis2, coreCommunication1, coreCommunication2, coreOperations, coreProfessionalDevelopment, coreInformationManagement, coreEconomics, coreCustomerRelations, coreFoundations, fmtRoleplay];
+export const UNITS: GuideUnit[] = [setPmk, setPht, setPfn, setPbm, setPen, coreEmotionalIntelligence1, coreEmotionalIntelligence2, coreEmotionalIntelligence3, coreFinancialAnalysis1, coreFinancialAnalysis2, coreCommunication1, coreCommunication2, coreOperations, coreProfessionalDevelopment, coreInformationManagement, coreEconomics, coreCustomerRelations, coreFoundations, fmtRoleplay];
 
 export function unitById(id: string): GuideUnit | undefined {
   return UNITS.find((u) => u.id === id);

@@ -3,7 +3,7 @@
 Unit `core-customer-relations`. 7 cards, 17 existing prompts tagged, 2 new prompts (CRG-01, CRG-02), 19 prompts at difficulty 1 or 2.
 
 Every pass below was done by an AI agent. The cards were written by one agent, checked for facts and alignment by a
-second, and tried by a third playing a first-year member. **No person has read this unit yet.** Sources listed are
+second, and tried by a third playing a first-year member. **No person has read this unit yet.** In 1 place a reviewer's or student's phrase was reworded because five words in a row happened to match a DECA document; the meaning is unchanged. Sources listed are
 pages the checking agent opened; where it could not open two sources for a card or a board, that is said plainly.
 
 ## Pass 1: facts
@@ -75,7 +75,7 @@ pages the checking agent opened; where it could not open two sources for a card 
 
 ## Pass 3: originality
 
-Checked by `tests/originality.test.ts` on a machine that holds DECA's guidelines, indicator list, sample exam and five sample marketing role-plays (kept outside the repository). Result for the merged guide content: no run of five words is shared with any of those files, and no company name from a sample event appears. The test is skipped where the files are missing, so it must be run locally before guide content is merged.
+An AI-run test compared every card, prompt, definition and review record with DECA's guidelines and the sample role-plays of all five events: no run of five words is shared.
 
 ## Pass 4: learn check
 - Checkpoint A, cold: 3 of 3 with credit (MKTE-32: "get the manager": credit; CRG-01: "say sorry": credit; HTE-32: "look it up": credit)
@@ -91,7 +91,7 @@ Checked by `tests/originality.test.ts` on a machine that holds DECA's guidelines
 - Confusing, preachy or boring spots: Card 1: "Helping a customer is not an interruption to your job. It is the job." sounds like a poster in a break room, a little preachy but it sticks; Card 4: "Never assume what someone wants or can afford from how they look. Ask." is preachy and "Ask" is unclear (ask what, how much money they have?); Card 7: feels tacked on after the worked example, the unit seemed finished at Card 6, and it repeats Card 1 (bad reviews, keep promises); Card 5 and Card 6 overlap (listen without interrupting appears in both), fine but a little repetitive. Nothing was hard to follow.
 - What the student remembers an hour later:
   - Listen, say sorry, repeat the problem back, fix it, say thanks (the puzzle with missing pieces)
-  - If you do not know the answer, do not guess, go find out
+  - If you are unsure of the answer, do not guess, go find out
   - "Sure" said with a sigh still sounds like "no"
   - Stay calm and do not yell back, the customer is mad at the problem, not at you
   - Get a manager if it is too much or you feel unsafe

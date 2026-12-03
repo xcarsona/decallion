@@ -13,6 +13,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "A laptop on credit at Larkspur Electronics",
           "text": "Credit means getting something now and paying for it later. It lets people buy costly things, such as a car, before they have saved the full price. Leo buys a 600 dollar laptop on credit at a shop called Larkspur Electronics. He pays in monthly payments for a year. With interest, the fee a lender charges for a loan, his payments add up to 660 dollars. The extra 60 dollars is his cost of borrowing."
+        },
+        "bma": {
+          "title": "A laptop on credit at Dunmoor Computers",
+          "text": "Credit means getting something now and paying for it later. It lets people buy costly things, such as a car, before they have saved the full price. Tessa, a new office assistant, buys a 600 dollar laptop on credit at a shop called Dunmoor Computers. She pays in monthly payments for a year. With interest, the fee a lender charges for a loan, her payments add up to 660 dollars. The extra 60 dollars is her cost of borrowing."
+        },
+        "ent": {
+          "title": "A mower on credit at Greywether Yard Supply",
+          "text": "Credit means getting something now and paying for it later. It lets people buy costly things, such as a car, before they have saved the full price. Tessa, who mows lawns, buys an 800 dollar mower on credit at a shop called Greywether Yard Supply. She pays in monthly payments for a year. With interest, the fee a lender charges for a loan, her payments add up to 880 dollars. The extra 80 dollars is her cost of borrowing."
+        },
+        "fin": {
+          "title": "A scooter loan at Marrowick Credit Union",
+          "text": "Credit means getting something now and paying for it later. It lets people buy costly things, such as a car, before they have saved the full price. Tessa borrows 800 dollars from Marrowick Credit Union to buy a used scooter. She repays the loan in monthly payments for a year. With interest, the fee a lender charges for a loan, her payments add up to 880 dollars. The extra 80 dollars is her cost of borrowing."
+        },
+        "ht": {
+          "title": "A new washer on credit at Windlow Inn",
+          "text": "Credit means getting something now and paying for it later. It lets people buy costly things, such as a car, before they have saved the full price. Tessa owns Windlow Inn, a bed-and-breakfast. Its washing machine breaks, so she buys a 600 dollar washer on credit. She pays in monthly payments for a year. With interest, the fee a lender charges for a loan, her payments add up to 660 dollars. The extra 60 dollars is her cost of borrowing."
         }
       },
       "codes": [

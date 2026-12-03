@@ -101,7 +101,7 @@ const TOPICS: Record<string, string> = {
 };
 
 /* The events whose guide has shipped. */
-const GUIDES = new Set(["PMK"]);
+const GUIDES = new Set(["PMK", "PHT", "PFN", "PBM", "PEN"]);
 
 export const EVENTS: DecaEvent[] =ROWS.map(([code, name, family, cluster, exam, pathway, districtAreas, slug]) => ({
   code,

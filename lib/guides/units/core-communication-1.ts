@@ -45,7 +45,7 @@ export const unit: GuideUnit = {
     },
     {
       "title": "Good questions, honest answers",
-      "text": "An open question cannot be answered with just yes or no. It often starts with what, how or why, and it gets people to explain. A closed question has a short answer, such as yes, no or a number. Use it to check a fact. When someone asks you a question, be honest and get to the point. If you do not know the answer, say so and offer to find out.",
+      "text": "An open question cannot be answered with just yes or no. It often starts with what, how or why, and it gets people to explain. A closed question has a short answer, such as yes, no or a number. Use it to check a fact. When someone asks you a question, be honest and get to the point. If you are not sure of the answer, say so and offer to find out.",
       "codes": [
         "CO:058",
         "CO:060"
@@ -64,6 +64,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "A phone call at Tumblebrook Bikes",
           "text": "The phone rings at Tumblebrook Bikes, and Maya picks up quickly. \"Good morning, Tumblebrook Bikes, this is Maya. How can I help you?\" The caller wants the repair manager, who is out. Maya listens without interrupting. She writes down the caller's name, phone number and question, plus the time of the call. She repeats the message back to check it, says when the manager will return, and ends with \"Thank you for calling.\""
+        },
+        "bma": {
+          "title": "A phone call at Sablewick Property Management",
+          "text": "The phone rings at Sablewick Property Management, and Omar, the receptionist, picks up quickly. \"Good morning, Sablewick Property Management, this is Omar. How can I help you?\" The caller wants the office manager, who is out. Omar listens without interrupting. He writes down the caller's name, phone number and question, plus the time of the call. He repeats the message back to check it, says when the office manager will return, and ends with \"Thank you for calling.\""
+        },
+        "ent": {
+          "title": "A phone call at Wickfield Print Shop",
+          "text": "The phone rings at Wickfield Print Shop, and Andre picks up quickly. \"Good morning, Wickfield Print Shop, this is Andre. How can I help you?\" The caller wants the owner, who is out. Andre listens without interrupting. He writes down the caller's name, phone number and question, plus the time of the call. He repeats the message back to check it, says when the owner will return, and ends with \"Thank you for calling.\""
+        },
+        "fin": {
+          "title": "A phone call at Dunmere Accounting",
+          "text": "The phone rings at Dunmere Accounting, and Kai picks up quickly. \"Good morning, Dunmere Accounting, this is Kai. How can I help you?\" The caller wants the head accountant, who is out. Kai listens without interrupting. He writes down the caller's name, phone number and question, plus the time of the call. He repeats the message back to check it, says when the accountant will return, and ends with \"Thank you for calling.\""
+        },
+        "ht": {
+          "title": "A phone call at Plovercrest Inn",
+          "text": "The phone rings at Plovercrest Inn, and Luis picks up quickly. \"Good afternoon, Plovercrest Inn, this is Luis. How can I help you?\" The caller wants the events manager, who is out. Luis listens without interrupting. He writes down the caller's name, phone number and question, plus the time of the call. He repeats the message back to check it, says when the manager will return, and ends with \"Thank you for calling.\""
         }
       },
       "codes": [

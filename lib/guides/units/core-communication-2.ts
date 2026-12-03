@@ -38,6 +38,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "Two emails at Fernhollow Garden Center",
           "text": "At Fernhollow Garden Center, Dev writes two emails. The first tells the team news. Its subject line is \"Saturday plant sale starts one hour early.\" After a greeting, he gives the new time and the reason, then signs off with his name. The second asks a supplier, a company the store buys plants from, for information. Dev says who he is, asks one clear question about a delivery date and thanks them. Both emails are polite and use full sentences."
+        },
+        "bma": {
+          "title": "Two emails at Farrowgate Engineering",
+          "text": "At Farrowgate Engineering, Lena writes two emails. The first tells the team news. Its subject line is \"Monday staff meeting starts one hour early.\" After a greeting, she gives the new time and the reason, then signs off with her name. The second asks a supplier, a company the office buys paper from, for information. Lena says who she is, asks one clear question about a delivery date and thanks them. Both emails are polite and use full sentences."
+        },
+        "ent": {
+          "title": "Two emails at Gantry Hill Bakery",
+          "text": "At Gantry Hill Bakery, owner Bea writes two emails. The first tells the team news. Its subject line is \"Saturday baking starts one hour early.\" After a greeting, she gives the new time and the reason, then signs off with her name. The second asks a supplier, a company the bakery buys flour from, for information. Bea says who she is, asks one clear question about a delivery date and thanks them. Both emails are polite and use full sentences."
+        },
+        "fin": {
+          "title": "Two emails at Tansy Tax Office",
+          "text": "At Tansy Tax Office, Lena writes two emails. The first tells the team news. Its subject line is \"Saturday office hours start one hour early.\" After a greeting, she gives the new time and the reason, then signs off with her name. The second asks a supplier, a company the office buys paper from, for information. Lena says who she is, asks one clear question about a delivery date and thanks them. Both emails are polite and use full sentences."
+        },
+        "ht": {
+          "title": "Two emails at Saltmeadow Grill",
+          "text": "At Saltmeadow Grill, Hana writes two emails. The first tells the team news. Its subject line is \"Sunday brunch starts one hour early.\" After a greeting, she gives the new time and the reason, then signs off with her name. The second asks a supplier, a company the restaurant buys vegetables from, for information. Hana says who she is, asks one clear question about a delivery date and thanks them. Both emails are polite and use full sentences."
         }
       },
       "codes": [

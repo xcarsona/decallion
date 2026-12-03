@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { EVENTS } from "@/lib/events/registry";
 import { FORMAT_PROMPTS } from "@/lib/guides/format-prompts";
 import { isExample } from "@/lib/guides/types";
 import { UNITS } from "@/lib/guides/units";
@@ -109,7 +110,12 @@ describe.skipIf(files.length === 0)("originality against DECA's own documents", 
       for (const m of fs.readFileSync(f, "utf8").matchAll(/\b[A-Z][A-Z&’']{2,}(?: [A-Z][A-Z&’']{2,}){1,3}\b/g)) names.add(m[0].toLowerCase());
     }
     const generic = /^(event situation|judge|participant|instructions|performance indicators?|career cluster|instructional area|principles of|century skills|did the participant|judges? (role|instructions|evaluation)|total score|exceeds expectations|meets expectations|below expectations|little\/no value|participant instructions|business administration core|district event|sample event)/;
-    const made = [...names].filter((n) => !generic.test(n));
+    // An event title is printed in capitals too, sometimes across a line break, so a piece of it can look like a
+    // company name. A run that is part of an event’s own official name (from the registry) is not one. The owner
+    // approved this exception on 3 December 2026; every other capitalised run is still checked.
+    const official = EVENTS.map((e) => " " + words(e.name).join(" ") + " ");
+    const ofAnEventName = (n: string) => official.some((name) => name.includes(" " + words(n).join(" ") + " "));
+    const made = [...names].filter((n) => !generic.test(n) && !ofAnEventName(n));
     const hits: string[] = [];
     for (const [where, text] of guideTexts()) {
       const flat = " " + words(text).join(" ") + " ";

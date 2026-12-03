@@ -40,6 +40,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "Maya's month at Blue Heron Smoothies",
           "text": "Maya works weekends at Blue Heron Smoothies. She writes a budget, a plan for one month. First she lists her income: 200 dollars of net pay. She sets aside 50 dollars in savings for a used bike. She plans 90 dollars for needs, like bus fare, and 60 for wants, like movies. Spending plus saving is 200 dollars, no more than her income. Net worth is what she owns minus what she owes: 300 dollars minus 20 is 280."
+        },
+        "bma": {
+          "title": "Jalen's month at Kestrel Row Office Services",
+          "text": "Jalen works weekends at Kestrel Row Office Services. He writes a budget, a plan for one month. First he lists his income: 200 dollars of net pay. He sets aside 50 dollars in savings for a guitar. He plans 90 dollars for needs, like bus fare, and 60 for wants, like movies. Spending plus saving is 200 dollars, no more than his income. Net worth is what he owns minus what he owes: 300 dollars minus 20 is 280."
+        },
+        "ent": {
+          "title": "Omar's month at Mudlark Car Wash",
+          "text": "Omar works weekends at Mudlark Car Wash. He writes a budget, a plan for one month. First he lists his income: 400 dollars of net pay. He sets aside 100 dollars in savings for a used laptop. He plans 180 dollars for needs, like bus fare, and 120 for wants, like video games. Spending plus saving is 400 dollars, no more than his income. Net worth is what he owns minus what he owes: 500 dollars minus 50 is 450."
+        },
+        "fin": {
+          "title": "Jalen's month at Fogbell Insurance Agency",
+          "text": "Jalen works weekends at Fogbell Insurance Agency. He writes a budget, a plan for one month. First he lists his income: 240 dollars of net pay. He sets aside 60 dollars in savings for a used laptop. He plans 100 dollars for needs, like bus fare, and 80 for wants, like games. Spending plus saving is 240 dollars, no more than his income. Net worth is what he owns minus what he owes: 400 dollars minus 50 is 350."
+        },
+        "ht": {
+          "title": "Kai's month at Brindle Oak Cafe",
+          "text": "Kai works weekends at Brindle Oak Cafe. He writes a budget, a plan for one month. First he lists his income: 200 dollars of net pay. He sets aside 50 dollars in savings for a used guitar. He plans 90 dollars for needs, like bus fare, and 60 for wants, like concerts. Spending plus saving is 200 dollars, no more than his income. Net worth is what he owns minus what he owes: 300 dollars minus 20 is 280."
         }
       },
       "codes": [

@@ -773,3 +773,101 @@ Answers the cards teach that were **not** added, because they do not mean the sa
   was changed to say "transportation" instead.
 - HT-09 "store their bags" and "text when the room is ready": courtesies, not ways of making amends.
 - ENTE-38 "tell their friends" on its own: "tell friends" already belongs to the row "Ask friends and family".
+
+## Event guides, wave 1: new prompts (3 December 2026)
+
+The five Principles guides (PMK, PHT, PFN, PBM, PEN) added 67 prompts, each written for one guide unit.
+
+- 56 are in the bank (`lib/questions/bank/<cluster>-guides.ts`). They carry one `since` day, set in
+  `lib/questions/bank/since.ts`, so no daily round before that day changes. Practice, Unlimited and the guides use
+  them already.
+- 11 are about how a role-play runs (`lib/guides/format-prompts.ts`). They are used by the guides only and never
+  appear in a daily, Practice or Unlimited round.
+
+How they were checked, all by AI agents: one agent wrote a unit's cards and prompts; a second checked every row and
+definition against public sources and listed loose aliases for removal; an originality test compared everything
+with DECA's own documents; and a third agent, playing a first-month ninth-grader, typed ten answers to each new
+prompt without seeing the board. A difficulty 1 prompt has to accept 9 of the 10 and a difficulty 2 prompt 7. The
+record for each unit, including every round that failed and what was changed, is in `docs/guide-review/<unit>.md`.
+**No person has read these prompts yet.**
+
+For a person to decide (each is also in the reader's packet for its event):
+
+- The game forgives small typing slips, so a few wrong answers one or two letters from a right one get a "Did you
+  mean" offer: SPB-01 "fake notes" (take notes); SHT-01 "hide menus" (give menus); SHT-02 "banker" (baker);
+  SEN-02 "lose customers" (more customers) and "lose sales" (more sales). The aliases were kept because the right
+  answers are common.
+- SPB-01 has a "Making coffee" row. SFN-01 counts "Insurance broker" and "Nurse case manager" as jobs at an insurance
+  company. SHT-01 has "Roll silverware" and "Wipe menus clean" rows that no opened source confirmed.
+- SHT-02 and card 4 of the hospitality unit name bartender and bars without naming alcohol.
+- An answer that names two rows at once ("money coming in and going out", "smile and say hi") earns nothing.
+
+| Prompt | Cluster | Difficulty | Text | Rows | Unit |
+|---|---|---|---|---|---|
+| SMK-01 | mkt | 2 | Name a job that helps create an ad or commercial (like copywriter) | 26 | `set-pmk` |
+| SMK-02 | mkt | 2 | Name something a store's buyer thinks about when choosing products to sell (like price) | 24 | `set-pmk` |
+| SHT-01 | ht | 1 | Name something a restaurant host does (like seat guests) | 26 | `set-pht` |
+| SHT-02 | ht | 1 | Name a job on a cruise ship (like captain) | 30 | `set-pht` |
+| SFN-01 | fin | 2 | Name a job at an insurance company (like agent) | 25 | `set-pfn` |
+| SFN-02 | fin | 2 | Name something a bookkeeper keeps track of for a business (like sales) | 27 | `set-pfn` |
+| SPB-01 | bma | 1 | Name a task an office assistant does during the workday (like answering phones) | 31 | `set-pbm` |
+| SPB-02 | bma | 1 | Name a job in a warehouse or factory (like forklift driver) | 29 | `set-pbm` |
+| SEN-01 | ent | 2 | Name something an owner keeps ready in case something goes wrong (like insurance) | 26 | `set-pen` |
+| SEN-02 | ent | 2 | Name a way a small shop could raise its profit (like selling more) | 26 | `set-pen` |
+| COA-01 | bma | 1 | Name a thing to do when you answer the phone at work (like saying hello) | 25 | `core-communication-1` |
+| COA-02 | bma | 2 | Name a place to find trustworthy information for a work task (like the employee handbook) | 25 | `core-communication-1` |
+| COA-03 | bma | 1 | Name a way to make what you say easy to understand (like speaking slowly) | 27 | `core-communication-1` |
+| COA-04 | bma | 2 | Name a way to give clear directions to a new coworker (like going step by step) | 29 | `core-communication-1` |
+| COA-05 | bma | 2 | Name a thing to write down when you take a phone message (like the caller's name) | 24 | `core-communication-1` |
+| COB-01 | bma | 1 | Name a thing to check when you proofread your writing (like spelling) | 26 | `core-communication-2` |
+| COB-02 | bma | 2 | Name a thing a worker should not post online about their job (like customer information) | 25 | `core-communication-2` |
+| COB-03 | bma | 1 | Name a way to take good notes (like writing key words) | 29 | `core-communication-2` |
+| COB-04 | bma | 2 | Name a reason to talk in person instead of sending an email (like it is urgent) | 26 | `core-communication-2` |
+| COB-05 | bma | 2 | Name a step a team takes to solve a problem together (like brainstorming ideas) | 26 | `core-communication-2` |
+| CRG-01 | mkt | 2 | A store rule upsets a customer. Name a good way to handle it (like giving the reason) | 22 | `core-customer-relations` |
+| CRG-02 | mkt | 2 | Name a way to help a customer who speaks little English (like speaking slowly) | 22 | `core-customer-relations` |
+| ECG-01 | bma | 1 | Name a service people pay someone else to do (like a haircut) | 34 | `core-economics` |
+| ECG-02 | bma | 2 | Name a way competition between businesses helps shoppers (like lower prices) | 24 | `core-economics` |
+| EIA-01 | bma | 1 | Name a way to show your boss you care about the job (like showing up early) | 31 | `core-emotional-intelligence-1` |
+| EIA-02 | bma | 2 | Name a thing a worker with initiative does without being asked (like restocking shelves) | 25 | `core-emotional-intelligence-1` |
+| EIA-03 | bma | 1 | Your boss criticizes your work. Name a good way to react (like listening) | 26 | `core-emotional-intelligence-1` |
+| EIA-04 | bma | 2 | Name a way to build your self-confidence (like practicing) | 27 | `core-emotional-intelligence-1` |
+| EIA-05 | bma | 2 | Name a way to handle a big change at work (like asking questions) | 26 | `core-emotional-intelligence-1` |
+| EIA-06 | bma | 2 | Name a way to stay on track toward a goal (like writing it down) | 27 | `core-emotional-intelligence-1` |
+| EIB-01 | bma | 1 | Name a dishonest thing a worker should never do on the job (like lying) | 29 | `core-emotional-intelligence-2` |
+| EIB-02 | bma | 1 | Name a way to show a boss you are dependable (like being on time) | 26 | `core-emotional-intelligence-2` |
+| EIB-03 | bma | 2 | Name a thing a worker should keep private at work (like passwords) | 26 | `core-emotional-intelligence-2` |
+| EIB-04 | bma | 2 | Name a question to ask yourself before making a tough choice at work (like is it legal) | 27 | `core-emotional-intelligence-2` |
+| EIB-05 | bma | 1 | Name a way to earn a coworker's trust (like keeping promises) | 27 | `core-emotional-intelligence-2` |
+| EIB-06 | bma | 2 | Name a way a boss can treat workers fairly (like not playing favorites) | 28 | `core-emotional-intelligence-2` |
+| EIC-01 | bma | 2 | Name a way to be assertive without being rude (like using a calm voice) | 28 | `core-emotional-intelligence-3` |
+| EIC-02 | bma | 1 | Name a way to stay out of drama at work (like not gossiping) | 26 | `core-emotional-intelligence-3` |
+| EIC-03 | bma | 2 | Name a way a leader helps a team through a big change (like explaining why) | 27 | `core-emotional-intelligence-3` |
+| FIA-01 | fin | 2 | Name a money paper or record worth keeping in a safe place (like a pay stub) | 25 | `core-financial-analysis-1` |
+| FIA-02 | fin | 2 | Name something to do when you make a budget (like listing your income) | 28 | `core-financial-analysis-1` |
+| FIB-01 | fin | 2 | Name a reason a business keeps careful money records (like paying taxes) | 26 | `core-financial-analysis-2` |
+| FIB-02 | fin | 1 | Name something a person might leave to someone in a will (like a house) | 28 | `core-financial-analysis-2` |
+| BIZ-01 | bma | 2 | Name something a business does that counts as marketing (like advertising) | 22 | `core-foundations` |
+| BIZ-02 | bma | 2 | Name a group of people that business laws are meant to protect (like customers) | 23 | `core-foundations` |
+| NFG-01 | bma | 2 | Name a thing to check before you trust facts on a website (like the author) | 24 | `core-information-management` |
+| NFG-02 | bma | 1 | Name a place to look up a fact for a work or school project (like a library) | 25 | `core-information-management` |
+| NFG-03 | bma | 2 | Name a job a spreadsheet is good for (like a budget) | 26 | `core-information-management` |
+| NFG-04 | bma | 1 | Name a thing you can put on a presentation slide (like a picture) | 28 | `core-information-management` |
+| NFG-05 | bma | 2 | Name a way technology helps a business run better (like saving time) | 29 | `core-information-management` |
+| NFG-06 | bma | 1 | Name a thing people keep track of on a calendar (like a meeting) | 31 | `core-information-management` |
+| NFG-07 | bma | 2 | Name a way to get better results from a web search (like using keywords) | 23 | `core-information-management` |
+| OPG-01 | bma | 2 | A coworker gets hurt at work. Name something you should do (like call for help) | 24 | `core-operations` |
+| OPG-02 | bma | 1 | Name a habit that helps prevent accidents at work (like wiping up spills) | 31 | `core-operations` |
+| PDG-01 | bma | 2 | Name a step in making a good decision (like listing your options) | 29 | `core-professional-development` |
+| PDG-02 | bma | 1 | Name a way to learn about a career that interests you (like asking a school counselor) | 28 | `core-professional-development` |
+| RPF-01 | guides only | 2 | Name something to write in your notes during role-play preparation time (like key points) | 20 | `fmt-roleplay` |
+| RPF-02 | guides only | 1 | Name a way to open a role-play with your judge (like a handshake) | 17 | `fmt-roleplay` |
+| RPF-03 | guides only | 1 | Name something a judge notices about how you speak or act (like eye contact) | 23 | `fmt-roleplay` |
+| RPF-04 | guides only | 2 | Name something to do when a judge asks a question you cannot answer (like pause and think) | 20 | `fmt-roleplay` |
+| RPF-05 | guides only | 1 | Name a habit that can leave a bad impression on a role-play judge (like reading from notes) | 27 | `fmt-roleplay` |
+| RPF-06 | guides only | 2 | Name a way to tie an idea to the business in your situation (like giving an example) | 19 | `fmt-roleplay` |
+| RPF-07 | guides only | 2 | Name something to do just before your preparation time ends (like reread the indicators) | 19 | `fmt-roleplay` |
+| RPF-08 | guides only | 1 | Name a way to end a role-play well (like thanking the judge) | 20 | `fmt-roleplay` |
+| RPF-09 | guides only | 1 | Name a way to practice role-plays at home (like using a timer) | 26 | `fmt-roleplay` |
+| RPF-10 | guides only | 1 | Name a word or phrase that moves you to your next point (like next) | 19 | `fmt-roleplay` |
+| RPF-11 | guides only | 2 | Name something to look for when you first read your situation (like your role) | 18 | `fmt-roleplay` |

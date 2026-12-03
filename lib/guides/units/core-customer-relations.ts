@@ -51,6 +51,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "A complaint at Larkspur Lane Toys",
           "text": "A customer at Larkspur Lane Toys says the puzzle she bought is missing pieces. Dana, the clerk, follows the steps for handling a complaint. She listens without interrupting. She apologizes. She restates the problem to be sure she has it right: \"So the box was sealed, but some pieces were missing?\" She fixes it by trading the puzzle for a new one, which the store's return policy allows. She thanks the customer for telling her and invites her back."
+        },
+        "bma": {
+          "title": "A complaint at Wexcombe Office Supply",
+          "text": "A Wexcombe Office Supply customer says her case of printer paper is missing a pack. Jorge, the clerk, follows the steps for handling a complaint. He listens without interrupting. He apologizes. He restates the problem to be sure he has it right: \"So the case was sealed, but one pack was missing?\" He fixes it by trading the case for a full one, which the store's return policy allows. He thanks the customer for telling him and invites her back."
+        },
+        "ent": {
+          "title": "A complaint at Kilnbrook Pottery",
+          "text": "A customer at Kilnbrook Pottery says her new mug set is missing a mug. Eli, the clerk, follows the steps for handling a complaint. He listens without interrupting. He apologizes. He restates the problem to be sure he has it right: \"So the box was sealed, but one mug was missing?\" He fixes it by trading the set for a new one, which the shop's return policy allows. He thanks the customer for telling him and invites her back."
+        },
+        "fin": {
+          "title": "A complaint at Pebblemoor Bank",
+          "text": "A customer at Pebblemoor Bank says he was charged the same fee twice. Noor, the teller, follows the steps for handling a complaint. She listens without interrupting. She apologizes. She restates the problem to be sure she has it right: \"So the monthly fee shows up two times on this statement?\" She fixes it by refunding the extra fee, which this bank's policy lets a teller do. She thanks the customer for telling her and invites him back."
+        },
+        "ht": {
+          "title": "A complaint at Finchgate Diner",
+          "text": "A guest at Finchgate Diner says the soup she ordered arrived cold. Eli, the server, follows the steps for handling a complaint. He listens without interrupting. He apologizes. He restates the problem to be sure he has it right: \"So the soup was already cold when it reached your table?\" He fixes it by bringing a fresh, hot bowl, which the diner's policy allows. He thanks the guest for telling him and invites her back."
         }
       },
       "codes": [

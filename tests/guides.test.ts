@@ -41,7 +41,7 @@ const FIXTURE_DAYS = Object.keys(fixture as Record<string, unknown>).map(Number)
 
 describe("guide units", () => {
   it("has written every unit on the path of every shipped guide", () => {
-    expect(GUIDE_EVENTS.map((e) => e.code)).toEqual(["PMK"]);
+    expect(GUIDE_EVENTS.map((e) => e.code)).toEqual(["PMK", "PHT", "PFN", "PBM", "PEN"]);
     for (const event of GUIDE_EVENTS) {
       expect(pathFor(event).filter((id) => !unitById(id)), event.code).toEqual([]);
       expect(guideUnits(event).map((u) => u.id)).toEqual(pathFor(event));
@@ -132,7 +132,8 @@ describe("guide units", () => {
   it("finds a guide only at its own lower-case address", () => {
     expect(guideEvent("pmk")?.code).toBe("PMK");
     expect(guideEvent("PMK")).toBeUndefined();
-    expect(guideEvent("pht")).toBeUndefined(); // not shipped yet
+    expect(guideEvent("pht")?.code).toBe("PHT");
+    expect(guideEvent("pse")).toBeUndefined(); // not shipped yet
     expect(guideUnit(PMK, "set-pht")).toBeUndefined();
     expect(guideUnit(PMK, "core-economics")?.id).toBe("core-economics");
   });
@@ -210,25 +211,30 @@ describe("guide prompts", () => {
 
 describe("event test", () => {
   const groupsOf = (round: typeof QUESTIONS) => new Set(round.flatMap((q) => (q.units ?? []).map((u) => groupOfUnit(u)).filter(Boolean)));
-  it("has at least 60 easy or medium prompts to draw on for Principles of Marketing", () => {
-    const path = pathFor(PMK);
-    const pool = ALL_PROMPTS.filter((q) => q.diff <= 2 && q.units?.some((u) => path.includes(u)));
-    expect(pool.length).toBeGreaterThanOrEqual(60);
+  it("has at least 60 easy or medium prompts to draw on for every guide", () => {
+    for (const event of GUIDE_EVENTS) {
+      const path = pathFor(event);
+      const pool = ALL_PROMPTS.filter((q) => q.diff <= 2 && q.units?.some((u) => path.includes(u)));
+      expect(pool.length, event.code).toBeGreaterThanOrEqual(60);
+      // the setting unit can fill its own slot, and a checkpoint, without help
+      expect(pool.filter((q) => q.units!.includes(settingUnit(event))).length, event.code).toBeGreaterThanOrEqual(11);
+    }
   });
   it("draws seven prompts by the recipe: easy or medium, no repeats or near-copies, easiest first", () => {
     expect(EVENT_RECIPES.principles!.reduce((n, s) => n + s.count, 0)).toBe(ROUND_SIZE);
-    const path = pathFor(PMK);
-    const district = districtUnits(PMK);
-    expect(district).toEqual(["core-customer-relations"]);
-    for (let seed = 1; seed <= 300; seed++) {
-      const round = eventRound(ALL_PROMPTS, PMK, { rand: seeded(seed) });
-      const where = `seed ${seed}: ${round.map((q) => q.id).join(" ")}`;
+    expect(districtUnits(PMK)).toEqual(["core-customer-relations"]);
+    for (const event of GUIDE_EVENTS) for (let seed = 1; seed <= 300; seed++) {
+      const path = pathFor(event);
+      const district = districtUnits(event);
+      expect(district.length, event.code).toBeGreaterThan(0);
+      const round = eventRound(ALL_PROMPTS, event, { rand: seeded(seed) });
+      const where = `${event.code} seed ${seed}: ${round.map((q) => q.id).join(" ")}`;
       expect(round.length, where).toBe(ROUND_SIZE);
       expect(new Set(round.map((q) => q.id)).size, where).toBe(ROUND_SIZE);
       expect(round.every((q) => q.diff <= 2 && q.units?.some((u) => path.includes(u))), where).toBe(true);
       expect(round.map((q) => q.diff), where).toEqual(round.map((q) => q.diff).slice().sort());
       for (const [i, a] of round.entries()) for (const b of round.slice(i + 1)) expect(twins(a, b), `${where}: ${a.id} and ${b.id}`).toBe(false);
-      expect(round.some((q) => q.units!.includes(settingUnit(PMK))), where).toBe(true);
+      expect(round.some((q) => q.units!.includes(settingUnit(event))), where).toBe(true);
       expect(round.some((q) => q.units!.some((u) => district.includes(u))), where).toBe(true);
       // five Core prompts from five different areas
       expect(groupsOf(round).size, where).toBeGreaterThanOrEqual(5);
@@ -257,9 +263,11 @@ describe("event test", () => {
       const avoid = dailyIds(QUESTIONS, day);
       expect(avoid.size).toBeGreaterThanOrEqual(ROUND_SIZE);
       for (const cluster of ["all", ...CLUSTER_IDS] as const) for (const q of dailyRound(QUESTIONS, cluster, day)) expect(avoid.has(q.id)).toBe(true);
-      const round = eventRound(ALL_PROMPTS, PMK, { day, avoid });
-      expect(round.length, String(day)).toBe(ROUND_SIZE);
-      expect(round.filter((q) => avoid.has(q.id)), String(day)).toEqual([]);
+      for (const event of GUIDE_EVENTS) {
+        const round = eventRound(ALL_PROMPTS, event, { day, avoid });
+        expect(round.length, event.code + " " + day).toBe(ROUND_SIZE);
+        expect(round.filter((q) => avoid.has(q.id)), event.code + " " + day).toEqual([]);
+      }
     }
   });
   it("draws nothing for an event whose family has no recipe, or when the prompts run out", () => {

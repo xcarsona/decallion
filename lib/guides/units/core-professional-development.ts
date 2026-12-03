@@ -65,6 +65,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "Maya's interview at Quillby's Card Shop",
           "text": "Maya has an interview for a sales job at Quillby's Card Shop. The night before, she researches the shop, practices answers and prepares two questions to ask. She wears a blazer and dress pants and arrives early with a printed resume. She silences her phone, shakes hands, makes eye contact and gives full answers. She does not chew gum or interrupt. The next day she sends a thank-you note that names the job and thanks the manager for her time."
+        },
+        "bma": {
+          "title": "Andre's interview at Quenby Insurance Agency",
+          "text": "Andre has an interview for an office job at Quenby Insurance Agency. The night before, he researches the agency, practices answers and prepares two questions to ask. He wears a blazer and dress pants and arrives early with a printed resume. He silences his phone, shakes hands, makes eye contact and gives full answers. He does not chew gum or interrupt. The next day he sends a thank-you note that names the job and thanks the manager for her time."
+        },
+        "ent": {
+          "title": "Zoe's interview at Sorrelwood Pet Grooming",
+          "text": "Zoe has an interview for a front-desk job at Sorrelwood Pet Grooming. The night before, she researches the business, practices answers and prepares two questions to ask. She wears a blazer and dress pants and arrives early with a printed resume. She silences her phone, shakes hands, makes eye contact and gives full answers. She does not chew gum or interrupt. The next day she sends a thank-you note that names the job and thanks the owner for her time."
+        },
+        "fin": {
+          "title": "Ivy's interview at Elmwick Savings Bank",
+          "text": "Ivy has an interview for a teller job at Elmwick Savings Bank. The night before, she researches the bank, practices answers and prepares two questions to ask. She wears a blazer and dress pants and arrives early with a printed resume. She silences her phone, shakes hands, makes eye contact and gives full answers. She does not chew gum or interrupt. The next day she sends a thank-you note that names the job and thanks the manager for his time."
+        },
+        "ht": {
+          "title": "Zoe's interview at Tumblewick Hotel",
+          "text": "Zoe has an interview for a front desk job at Tumblewick Hotel. The night before, she researches the hotel, practices answers and prepares two questions to ask. She wears a blazer and dress pants and arrives early with a printed resume. She silences her phone, shakes hands, makes eye contact and gives full answers. She does not chew gum or interrupt. The next day she sends a thank-you note that names the job and thanks the manager for his time."
         }
       },
       "codes": [

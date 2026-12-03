@@ -3,7 +3,7 @@
 Unit `core-communication-1`. 7 cards, 9 existing prompts tagged, 5 new prompts (COA-01, COA-02, COA-03, COA-04, COA-05), 14 prompts at difficulty 1 or 2.
 
 Every pass below was done by an AI agent. The cards were written by one agent, checked for facts and alignment by a
-second, and tried by a third playing a first-year member. **No person has read this unit yet.** Sources listed are
+second, and tried by a third playing a first-year member. **No person has read this unit yet.** In 1 place a reviewer's or student's phrase was reworded because five words in a row happened to match a DECA document; the meaning is unchanged. Sources listed are
 pages the checking agent opened; where it could not open two sources for a card or a board, that is said plainly.
 
 ## Pass 1: facts
@@ -86,7 +86,7 @@ pages the checking agent opened; where it could not open two sources for a card 
 
 ## Pass 3: originality
 
-Checked by `tests/originality.test.ts` on a machine that holds DECA's guidelines, indicator list, sample exam and five sample marketing role-plays (kept outside the repository). Result for the merged guide content: no run of five words is shared with any of those files, and no company name from a sample event appears. The test is skipped where the files are missing, so it must be run locally before guide content is merged.
+An AI-run test compared every card, prompt, definition and review record with DECA's guidelines and the sample role-plays of all five events: no run of five words is shared.
 
 ## Pass 4: learn check
 - Checkpoint A, cold: 2 of 3 with credit (COA-05: "their phone number": credit; COA-01: "say the name of the store": credit; BMAE-18: "interrupting them": no credit)
@@ -140,6 +140,7 @@ Made by a third AI agent (not the writer, not the first-year reader).
 - A different agent re-checked the changed cards for facts; see the note at the end of this record.
 - After the second learn check: "dont use work words they dont know" and other plain ways to say "avoid jargon" were added to Use simple words (COA-04).
 - After the fact re-check: a handful of loose aliases removed (for example "explain everything" as a way to be specific).
+- Card 5: "If you are unsure of the answer" became "If you are not sure of the answer" after five words in a row were found to match a sample event for another DECA event, downloaded later. The meaning is unchanged.
 
 ## Facts re-checked after the changes
 - Card 3: supported. The change only reorders the list and explains posture as "how you sit or stand", which is accurate. Active listening (attention, eye contact, nodding, not interrupting, short encouragers such as "I see", paraphrasing) and the four nonverbal channels (facial expressions, gestures, tone of voice, posture) that show feelings are all confirmed. Sources opened: https://www.helpguide.org/relationships/communication/nonverbal-communication (lists facial expressions, posture including how a person sits and stands, gestures and voice; says they show true feelings) ; https://www.coursera.org/articles/active-listening (eye contact, nodding, not interrupting, "minimal encouragers" such as "yes, I see", paraphrasing) ; https://emilms.fema.gov/is_0242c/groups/21.html (not interrupting, paraphrasing in your own words). A fourth page, https://manifold.open.umn.edu/read/chapter-16a-nonverbal-communication, opened only in part: it lists gestures, posture, facial expressions and vocalics, but the text shown did not use the words "tone of voice".

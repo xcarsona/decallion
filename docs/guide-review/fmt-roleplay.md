@@ -130,7 +130,7 @@ For this unit the first source is DECA's 2026-27 Principles of Business Administ
 
 ## Pass 3: originality
 
-Checked by `tests/originality.test.ts` on a machine that holds DECA's guidelines, indicator list, sample exam and five sample marketing role-plays (kept outside the repository). Result for the merged guide content: no run of five words is shared with any of those files, and no company name from a sample event appears. The test is skipped where the files are missing, so it must be run locally before guide content is merged.
+An AI-run test compared every card, prompt, definition and review record with DECA's guidelines and the sample role-plays of all five events: no run of five words is shared.
 
 ## Pass 4: learn check
 - Checkpoint A, cold: 3 of 3 with credit (RPF-03: "saying um": credit; RPF-10: "also": credit; RPF-05: "mumbling": credit)

@@ -64,6 +64,36 @@ seven prompts. The server uses the same clock, so it accepts only today's round 
 midnight): tomorrow's round cannot be posted early. A prompt is not repeated within three days. For that reason a cluster needs
 at least 21 prompts before its daily round opens.
 
+## Event guides
+
+`/guides` lists study guides for DECA's competitive events. Five are written, one for each Principles event (codes
+PMK, PHT, PFN, PBM and PEN). Each is a path of fifteen short units: one about the event's own setting, thirteen on
+the Business Administration Core, and one on how a role-play works. A unit is five to seven cards of 80 words or
+fewer, one worked example set in the event's kind of business, and a checkpoint of three prompts (two with credit
+clears the unit). A guide also has an event test of seven prompts, either the one everybody gets that day
+(`/guides/<code>/today`) or a fresh draw, and the test flags the units to read again.
+
+Every guide page says "Unofficial study aid. Not affiliated with or endorsed by DECA Inc." and, until a person has
+read the guide, "Written with AI and not yet checked by an advisor." Only a person who has read a guide may set
+`reviewedBy` for its event in `lib/events/registry.ts`; nothing else removes the second line.
+
+| Path | What it is |
+|---|---|
+| `lib/events/` | The registry of DECA events, the rules each event family shares, and the Core blueprint |
+| `lib/guides/units/` | The lesson cards, one file per unit. Data only |
+| `lib/guides/` | The path of units for an event, the checkpoint and event-test draws, and saved progress |
+| `lib/questions/bank/<cluster>-guides.ts` | Prompts written for the guides. They carry `units` and one `since` day (`bank/since.ts`) |
+| `lib/guides/format-prompts.ts` | Prompts about how a role-play runs. Used by the guides only, never in a game round |
+| `lib/questions/units.ts` | Which older prompts belong to which unit |
+| `docs/guide-review/` | A reader's packet per event (`PMK.md` and so on) and the record of the AI review of every unit |
+
+Guide progress is saved in the browser only (`localStorage`, key `decallion-guides-v1`): no account, no cookie and
+nothing sent to the server. Event tests also appear in the training log.
+
+The guides hold no DECA exam question, scenario, sample company or performance-indicator wording. Indicator codes
+appear with a topic in the site's own words. `tests/originality.test.ts` compares the cards, prompts and review
+records with DECA documents kept in `.cache/deca/`, which is not committed; without that folder the test is skipped.
+
 ## Training log
 
 Every finished round is saved in the browser and listed at `/log`. It keeps the latest 500 rounds and can be

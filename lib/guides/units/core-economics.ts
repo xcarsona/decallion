@@ -35,6 +35,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "Hot days and rainy days at Blue Heron Smoothies",
           "text": "Demand is how much buyers are willing and able to buy at a price. Supply is how much sellers offer. At Blue Heron Smoothies, a hot Saturday brings more buyers than Dee has smoothies, so she can raise her price and still sell out. On a rainy Monday few people come, so she lowers it. A price is a signal: a high price tells sellers to offer more and buyers to buy less."
+        },
+        "bma": {
+          "title": "Busy and slow weeks at Tolliver Meeting Rooms",
+          "text": "Demand is how much buyers are willing and able to buy at a price. Supply is how much sellers offer. Tolliver Meeting Rooms rents rooms to companies by the day. In a busy week, more companies want rooms than Gus has, so he can raise his price and still fill them. In a slow week few companies call, so he lowers it. A price is a signal: a high price tells sellers to offer more and buyers to buy less."
+        },
+        "ent": {
+          "title": "Busy days and rainy days at Thornfield Flowers",
+          "text": "Demand is how much buyers are willing and able to buy at a price. Supply is how much sellers offer. At Thornfield Flowers, a flower cart, a sunny Saturday brings more buyers than Gus has bouquets, so he can raise his price and still sell out. On a rainy Monday few people come, so he lowers it. A price is a signal: a high price tells sellers to offer more and buyers to buy less."
+        },
+        "fin": {
+          "title": "Busy and slow weeks at Quince Lane Tax Prep",
+          "text": "Demand is how much buyers are willing and able to buy at a price. Supply is how much sellers offer. At Quince Lane Tax Prep, the week before the tax deadline brings more customers than Ada has appointments, so she can raise her price and still fill every one. On a slow summer Monday few people come, so she lowers it. A price is a signal: a high price tells sellers to offer more and buyers to buy less."
+        },
+        "ht": {
+          "title": "Sunny weekends and rainy Mondays at Driftpine Motel",
+          "text": "Demand is how much buyers are willing and able to buy at a price. Supply is how much sellers offer. At Driftpine Motel, near a beach, a sunny Saturday brings more travelers than Sam has rooms, so he can raise his price and still sell out. On a rainy Monday few people come, so he lowers it. A price is a signal: a high price tells sellers to offer more and buyers to buy less."
         }
       },
       "codes": [

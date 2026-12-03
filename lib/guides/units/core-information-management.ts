@@ -36,6 +36,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "A helmet decision at Juniper Lane Bikes",
           "text": "Rosa owns Juniper Lane Bikes. Her question: should she order more helmets for spring? Her sales records show that helmets sold out twice last spring. She asks three regular customers, and all of them want more colors. Her conclusion fits the facts: order more helmets, in more colors. She acts on it by placing the order. Then she saves her notes in a folder labeled with the year, so she can find them next spring."
+        },
+        "bma": {
+          "title": "A paper decision at Cobbleway Tax Services",
+          "text": "Imani is the office manager at Cobbleway Tax Services. Her question: should she order more printer paper for spring? Her supply records show that the office ran out twice last spring. She asks three coworkers, and all of them want more folders. Her conclusion fits the facts: order more paper, and more folders. She acts on it by placing the order. Then she saves her notes in a folder labeled with the year, so she can find them next spring."
+        },
+        "ent": {
+          "title": "A candle decision at Velvet Acorn Candles",
+          "text": "Hana owns Velvet Acorn Candles. Her question: should she make more pine candles for winter? Her sales records show that pine candles sold out twice last winter. She asks three regular customers, and all of them want more sizes. Her conclusion fits the facts: make more pine candles, in more sizes. She acts on it by ordering the wax. Then she saves her notes in a folder labeled with the year, so she can find them next winter."
+        },
+        "fin": {
+          "title": "An evening-hours decision at Birchlight Tax Service",
+          "text": "Gwen owns Birchlight Tax Service. Her question: should she offer more evening appointments this spring? Her appointment records show that evening times were full most weeks last spring. She asks three regular clients, and all of them want Saturday times too. Her conclusion fits the facts: add evening appointments, and open on Saturdays. She acts on it by changing the schedule. Then she saves her notes in a folder labeled with the year, so she can find them next spring."
+        },
+        "ht": {
+          "title": "An iced tea decision at Dapplewood Cafe",
+          "text": "Mei owns Dapplewood Cafe. Her question: should she order more iced tea for summer? Her sales records show that iced tea sold out twice last summer. She asks three regular guests, and all of them want more flavors. Her conclusion fits the facts: order more iced tea, in more flavors. She acts on it by placing the order. Then she saves her notes in a folder labeled with the year, so she can find them next summer."
         }
       },
       "codes": [

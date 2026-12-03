@@ -3,6 +3,10 @@
    lib/questions/index.ts adds these to the prompts, so the bank files themselves are not edited. */
 export const UNIT_TAGS: Record<string, string[]> = {
   "set-pmk": ["MKT-01", "POB-02", "MKT-12", "SEL-07", "MKTE-35", "MKTE-13", "PROM-01", "MKTE-45", "MKR-01", "MKR-11", "MKTE-37", "MKTE-48"],
+  "set-pht": ["HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-09", "HT-11", "LDG-01", "LDG-02", "LDG-04", "LDG-08", "RFS-01", "RFS-02", "RFS-03", "TRV-03", "TRV-07", "HTE-17", "HTE-23", "HTE-24", "HTE-27", "HTE-29", "HTE-31", "HTE-32", "HTE-41"],
+  "set-pfn": ["FIN-05", "FINE-45", "FINE-24", "FIN-03", "BNK-01", "BNK-03", "FINE-11", "FINE-41", "FINE-42", "CRD-01", "FIN-10", "PFL-01", "FINE-43", "INS-01", "FIN-01", "FINE-47"],
+  "set-pbm": ["BMA-01", "BA-01", "BA-05", "BA-09", "HRM-07", "BA-03", "BA-04", "BMAE-04", "BMAE-16", "BMAE-43"],
+  "set-pen": ["ENT-07", "ENT-08", "ENT-02", "SUP-02", "SBM-05", "SBM-07", "SBM-01", "SBM-09", "ENTE-04", "ENTE-05", "ENTE-37", "ENTE-38", "ENTE-40", "ENTE-43", "ENTE-44", "ENTE-47", "ENTE-48"],
   "core-emotional-intelligence-1": ["POB-08", "BMAE-21", "BMAE-25", "ENTE-23", "MKTE-32"],
   "core-emotional-intelligence-2": ["BMAE-24", "BMAE-27", "BMAE-37", "ENTE-33", "MKTE-39"],
   "core-emotional-intelligence-3": ["BMAE-19", "BMAE-20", "BMAE-22", "BMAE-23", "BMAE-26", "BMAE-29", "BMAE-30", "BMAE-31", "ENTE-32", "ENTE-35", "ENTE-36", "FINE-25"],

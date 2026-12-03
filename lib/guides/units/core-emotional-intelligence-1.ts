@@ -61,6 +61,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "New register, tough review at Polar Finch",
           "text": "Dana works the counter at Polar Finch Frozen Yogurt. The shop switches to a new checkout system, and her manager says her line is moving too slowly. That is feedback: information about how you are doing. Dana feels embarrassed, but she listens without arguing, thanks her manager, and asks what to change. She also adapts to the change. She asks for a short lesson and practices on the new screen until her line speeds up."
+        },
+        "bma": {
+          "title": "New phones, tough review at Larchmere Staffing",
+          "text": "Dana works the front desk at Larchmere Staffing, a job agency. The office switches to a new phone system, and her manager says she is transferring calls too slowly. That is feedback: information about how you are doing. Dana feels embarrassed, but she listens without arguing, thanks her manager, and asks what to change. She also adapts to the change. She asks for a short lesson and practices on the new phones until her calls move faster."
+        },
+        "ent": {
+          "title": "New tablet, tough review at Cinderpath Tacos",
+          "text": "Priya works the window at Cinderpath Tacos, a taco truck. The truck switches to a new ordering tablet, and the owner, Mr. Ito, says her line is moving too slowly. That is feedback: information about how you are doing. Priya feels embarrassed, but she listens without arguing, thanks him, and asks what to change. She also adapts to the change. She asks for a short lesson and practices on the new screen until her line speeds up."
+        },
+        "fin": {
+          "title": "New software, tough review at Otterbend Savings Bank",
+          "text": "Nico is a teller at Otterbend Savings Bank. The bank switches to a new computer system for deposits, and his manager says his line is moving too slowly. That is feedback: information about how you are doing. Nico feels embarrassed, but he listens without arguing, thanks his manager, and asks what to change. He also adapts to the change. He asks for a short lesson and practices on the new screen until his line speeds up."
+        },
+        "ht": {
+          "title": "New check-in screen, tough review at Pebblethorn Lodge",
+          "text": "Nia works the front desk at Pebblethorn Lodge, a small hotel. The lodge switches to a new check-in system, and her manager says her line is moving too slowly. That is feedback: information about how you are doing. Nia feels embarrassed, but she listens without arguing, thanks her manager, and asks what to change. She also adapts to the change. She asks for a short lesson and practices on the new screen until her line speeds up."
         }
       },
       "codes": [

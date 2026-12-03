@@ -38,6 +38,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "Two coworkers, one Saturday at Quarry Road Bikes",
           "text": "At Quarry Road Bikes, Ana and Theo both ask for the same Saturday off. This is a conflict, a disagreement between people who want different things. Instead of arguing, they talk it out. Each explains the reason and listens to the other's point of view without interrupting. Ana has a family wedding. Theo has a concert. They compromise, which means each gives up something: Theo works this Saturday, and Ana covers his next weekend shift."
+        },
+        "bma": {
+          "title": "Two coworkers, one Saturday at Ostler Bend Warehouse",
+          "text": "At Ostler Bend Warehouse, Priya and Sam both ask for the same Saturday off. This is a conflict, a disagreement between people who want different things. Instead of arguing, they talk it out. Each explains the reason and listens to the other's point of view without interrupting. Priya has a cousin's graduation. Sam has a soccer tournament. They compromise, which means each gives up something: Sam works this Saturday, and Priya covers his next weekend shift."
+        },
+        "ent": {
+          "title": "Two coworkers, one Saturday at Thimbleweed Lawn Care",
+          "text": "At Thimbleweed Lawn Care, Kai and Lucia both ask for the same Saturday off. This is a conflict, a disagreement between people who want different things. Instead of arguing, they talk it out. Each explains the reason and listens to the other's point of view without interrupting. Kai has a family wedding. Lucia has a concert. They compromise, which means each gives up something: Lucia works this Saturday, and Kai covers her next weekend shift."
+        },
+        "fin": {
+          "title": "Two tellers, one Saturday at Fernwhistle Credit Union",
+          "text": "At Fernwhistle Credit Union, two tellers, Rosa and Ben, both ask for the same Saturday off. This is a conflict, a disagreement between people who want different things. Instead of arguing, they talk it out. Each explains the reason and listens to the other's point of view without interrupting. Rosa has her sister's graduation. Ben has a soccer tournament. They compromise, which means each gives up something: Ben works this Saturday, and Rosa covers his next weekend shift."
+        },
+        "ht": {
+          "title": "Two housekeepers, one Saturday at Otterbank Hotel",
+          "text": "At Otterbank Hotel, housekeepers Rosa and Jamal both ask for the same Saturday off. This is a conflict, a disagreement between people who want different things. Instead of arguing, they talk it out. Each explains the reason and listens to the other's point of view without interrupting. Rosa has her cousin's graduation. Jamal has a soccer tournament. They compromise, which means each gives up something: Jamal works this Saturday, and Rosa covers his next weekend shift."
         }
       },
       "codes": [

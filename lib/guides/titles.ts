@@ -2,6 +2,10 @@
    loading them. Built from the units; a test checks the two agree. */
 export const UNIT_TITLES: Record<string, string> = {
   "set-pmk": "Marketing jobs and what marketers do",
+  "set-pht": "Hospitality jobs and taking care of guests",
+  "set-pfn": "Finance jobs and everyday banking",
+  "set-pbm": "Office roles and business careers",
+  "set-pen": "Owner basics: costs, customers and cash",
   "core-emotional-intelligence-1": "Knowing yourself",
   "core-emotional-intelligence-2": "Doing the right thing",
   "core-emotional-intelligence-3": "Teams, conflict and leading",

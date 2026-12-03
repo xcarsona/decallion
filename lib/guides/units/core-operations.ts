@@ -40,6 +40,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "A fall at Harlow Street Shoes",
           "text": "Dev slips on a wet stockroom floor at Harlow Street Shoes. Ana stays calm and checks the area is safe. She tells the manager, who calls 911 because Dev cannot stand. Nobody moves him. A worker trained in first aid stays with him, and the manager later writes an accident report. If it had been a fire, the crew would sound the alarm, lead shoppers out the nearest exit, meet at the planned spot outside and call 911 from there."
+        },
+        "bma": {
+          "title": "A fall at Tallowmere Furniture",
+          "text": "Cole slips on a wet warehouse floor at Tallowmere Furniture. Bea stays calm and checks the area is safe. She tells the supervisor, who calls 911 because Cole cannot stand. Nobody moves him. A worker trained in first aid stays with him, and the supervisor later writes an accident report. If it had been a fire, the crew would sound the alarm, lead visitors out the nearest exit, meet at the planned spot outside and call 911 from there."
+        },
+        "ent": {
+          "title": "A fall at Ninebark Soap Works",
+          "text": "Sam slips on a wet workroom floor at Ninebark Soap Works. Lena stays calm and checks the area is safe. She tells the owner, who calls 911 because Sam cannot stand. Nobody moves him. A worker trained in first aid stays with him, and the owner later writes an accident report. If it had been a fire, the crew would sound the alarm, lead visitors out the nearest exit, meet at the planned spot outside and call 911 from there."
+        },
+        "fin": {
+          "title": "A fall at Saltmarsh Community Bank",
+          "text": "Eli slips on a wet lobby floor at Saltmarsh Community Bank. Joy stays calm and checks the area is safe. She tells the manager, who calls 911 because Eli cannot stand. Nobody moves him. A worker trained in first aid stays with him, and the manager later writes an accident report. If it had been a fire, the staff would sound the alarm, lead customers out the nearest exit, meet at the planned spot outside and call 911 from there."
+        },
+        "ht": {
+          "title": "A fall at Nutmeg Row Bistro",
+          "text": "Ben slips on a wet kitchen floor at Nutmeg Row Bistro. Lena stays calm and checks the area is safe. She tells the manager, who calls 911 because Ben cannot stand. Nobody moves him. A worker trained in first aid stays with him, and the manager later writes an accident report. If it had been a fire, the crew would sound the alarm, lead guests out the nearest exit, meet at the planned spot outside and call 911 from there."
         }
       },
       "codes": [

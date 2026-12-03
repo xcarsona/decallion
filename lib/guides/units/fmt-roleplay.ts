@@ -32,6 +32,22 @@ export const unit: GuideUnit = {
         "mkt": {
           "title": "A complaint at Tamberwick Gear Shop",
           "text": "You are a sales associate at Tamberwick Gear Shop, an invented store. The judge plays your manager, who asks how staff should handle complaints. Move one, the meaning: handling a complaint is listening to an unhappy customer, apologizing, and fixing the problem fairly. Move two, the tie-in: if a Tamberwick shopper brings back a tent with a broken zipper, you would hear them out, say sorry, and offer a swap or a refund under the store's return policy."
+        },
+        "bma": {
+          "title": "A complaint at Pellwick Office Cleaning",
+          "text": "You are an office assistant at Pellwick Office Cleaning, an invented company. The judge plays your manager, who asks how staff should handle complaints. Move one, the meaning: handling a complaint is listening to an unhappy customer, apologizing, and fixing the problem fairly. Move two, the tie-in: if a Pellwick customer calls to say the crew skipped a room, you would hear them out, say sorry, and offer a return visit or a lower bill under the company's service policy."
+        },
+        "ent": {
+          "title": "A complaint at Hobnail Skate Shop",
+          "text": "You are an employee at Hobnail Skate Shop, an invented small business. The judge plays the owner, who asks how the shop should handle complaints. Move one, the meaning: handling a complaint is listening to an unhappy customer, apologizing, and fixing the problem fairly. Move two, the tie-in: if a Hobnail customer brings back a skateboard with a cracked deck, you would hear them out, say sorry, and offer a swap or a refund under the shop's return policy."
+        },
+        "fin": {
+          "title": "A complaint at Harborlark Insurance Agency",
+          "text": "You are a customer service worker at Harborlark Insurance Agency, an invented business. The judge plays your manager, who asks how staff should handle complaints. Move one, the meaning: handling a complaint is listening to an unhappy customer, apologizing, and fixing the problem fairly. Move two, the tie-in: if a Harborlark customer calls because a bill was sent to the wrong address, you would hear them out, say sorry, and send a corrected bill, as the agency's rules allow."
+        },
+        "ht": {
+          "title": "A complaint at Quillfeather Inn",
+          "text": "You are a front desk agent at Quillfeather Inn, an invented hotel. The judge plays your manager, who asks how staff should handle complaints. Move one, the meaning: handling a complaint is listening to an unhappy customer, apologizing, and fixing the problem fairly. Move two, the tie-in: if a Quillfeather guest reports a broken heater in the room, you would hear them out, say sorry, and offer a repair or a different room under the inn's guest service policy."
         }
       },
       "codes": []
