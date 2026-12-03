@@ -100,7 +100,10 @@ const TOPICS: Record<string, string> = {
   FCE: "Advising a business owner in their late 50s on retirement and handing the business on.",
 };
 
-export const EVENTS: DecaEvent[] = ROWS.map(([code, name, family, cluster, exam, pathway, districtAreas, slug]) => ({
+/* The events whose guide has shipped. */
+const GUIDES = new Set(["PMK"]);
+
+export const EVENTS: DecaEvent[] =ROWS.map(([code, name, family, cluster, exam, pathway, districtAreas, slug]) => ({
   code,
   name,
   family,
@@ -112,7 +115,7 @@ export const EVENTS: DecaEvent[] = ROWS.map(([code, name, family, cluster, exam,
   districtConfirmed: districtAreas.length > 0,
   ...(TOPICS[code] ? { topic: TOPICS[code] } : {}),
   decaUrl: BASE + slug,
-  guide: false,
+  guide: GUIDES.has(code),
 }));
 
 /** The event with this code, in any letter case, or undefined. */

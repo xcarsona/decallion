@@ -13,7 +13,7 @@ const ARM_MS = 250; // a double-click on the mode button must not skip the card
 
 /** The card shown when a round starts. The first prompt, and its clock, wait until this is done.
     It is one big button, so a click, Enter or Space skips it. */
-export function Intro({ cluster, mode, prompts, timed, onDone }: { cluster: ClusterChoice; mode: Mode; prompts: number; timed: boolean; onDone: () => void }) {
+export function Intro({ cluster, mode, prompts, timed, title, onDone }: { cluster: ClusterChoice; mode: Mode; prompts: number; timed: boolean; /** Shown in place of the cluster's name: an event test shows its event. */ title?: string; onDone: () => void }) {
   const done = useRef(onDone);
   const shownAt = useRef(0);
   useEffect(() => {
@@ -34,7 +34,7 @@ export function Intro({ cluster, mode, prompts, timed, onDone }: { cluster: Clus
         <span className="introcard">
           <span className="introicon"><ClusterIcon cluster={cluster} /></span>
           <span className="lbl" id="introMode">{MODE_NAME[mode]}</span>
-          <span className="introname" id="introCluster">{info.name}</span>
+          <span className="introname" id="introCluster">{title ?? info.name}</span>
           <span className="introline" id="introLine">{line}</span>
           <span className="introbar" aria-hidden="true" style={{ "--ms": `${SHOW_MS}ms` } as React.CSSProperties}><i /></span>
           <span className="introskip">Tap or press Enter to skip</span>

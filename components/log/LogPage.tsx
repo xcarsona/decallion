@@ -9,7 +9,8 @@ import {
   LOG_CAP, MODES, MODE_LABEL, clearLog, clusterSummaries, filterRounds, isLogPersistent, levelName, logSnapshot, matchedRow, overall,
   questionIndex, roundsNotListed, subscribeLog, toCsv, topicBreakdown, type LogFilter, type LoggedRound,
 } from "@/lib/log";
-import { CLUSTER_CHOICES, CLUSTER_IDS, QUESTIONS, clusterInfo } from "@/lib/questions";
+import { ALL_PROMPTS } from "@/lib/guides/prompts";
+import { CLUSTER_CHOICES, CLUSTER_IDS, clusterInfo } from "@/lib/questions";
 import { ft } from "@/lib/scoring";
 import { isPersistent, reset as resetStats, snapshot as statsSnapshot, subscribe as subscribeStats } from "@/lib/stats";
 import type { ClusterChoice, Question } from "@/types";
@@ -79,7 +80,7 @@ export default function LogPage() {
   const [limit, setLimit] = useState(PAGE);
   const [armed, setArmed] = useState(false);
 
-  const byId = useMemo(() => questionIndex(QUESTIONS), []);
+  const byId = useMemo(() => questionIndex(ALL_PROMPTS), []);
   const totals = overall(stats);
   const clusters = clusterSummaries(stats, today, prevDayKey(today));
   const topics = topicBreakdown(stats, topicCluster);
@@ -95,7 +96,7 @@ export default function LogPage() {
   };
   const exportCsv = () => {
     // the BOM lets spreadsheet apps read accented letters correctly
-    const url = URL.createObjectURL(new Blob(["﻿", toCsv(log, QUESTIONS)], { type: "text/csv;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob(["﻿", toCsv(log, ALL_PROMPTS)], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
     a.download = "decallion-log.csv";
@@ -231,7 +232,7 @@ export default function LogPage() {
                 <button type="button" className="logrow" data-round={r.id} data-cluster={r.cluster} data-mode={r.mode} aria-expanded={isOpen} aria-controls={`boards-${r.id}`} onClick={() => setOpen({ ...open, [r.id]: !isOpen })}>
                   <span className="when">{when(r.at)}</span>
                   <span className="clname"><ClusterIcon cluster={r.cluster} size={18} />{info.short}</span>
-                  <span className="mode">{MODE_LABEL[r.mode]}{!r.counted && <em> · replay, not counted</em>}</span>
+                  <span className="mode">{MODE_LABEL[r.mode]}{r.mode === "event" ? r.event && ` · ${r.event}` : !r.counted && <em> · replay, not counted</em>}</span>
                   <span className="sq" role="img" aria-label={r.entries.map((e) => levelName(e.level)).join(", ")}>{r.entries.map((e, i) => <i key={i} className={e.level === -1 ? undefined : `c${e.level}`} />)}</span>
                   <span className="score">{r.score} pts</span>
                   <span className="alt">{ft(r.score)} ft</span>

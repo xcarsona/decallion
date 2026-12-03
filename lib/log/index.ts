@@ -26,20 +26,22 @@ export interface LoggedRound {
   cluster: ClusterChoice;
   mode: Mode;
   score: number;
-  /** False for a replayed daily round, which does not change stats, bests or streaks. */
+  /** False for a replayed daily round and for an event test, which do not change stats, bests or streaks. */
   counted: boolean;
+  /** Event tests only: the code of the DECA event, for example "PMK". */
+  event?: string;
   entries: LoggedEntry[];
 }
 
 export const LOG_KEY = "decallion-log-v1";
 export const LOG_CAP = 500;
-export const MODES: Mode[] = ["daily", "unlimited", "practice"];
-export const MODE_LABEL: Record<Mode, string> = { daily: "Daily", unlimited: "Unlimited", practice: "Practice" };
+export const MODES: Mode[] = ["daily", "unlimited", "practice", "event"];
+export const MODE_LABEL: Record<Mode, string> = { daily: "Daily", unlimited: "Unlimited", practice: "Practice", event: "Event test" };
 export const NO_CREDIT = "No credit";
 
 /* ---------- building and adding rounds (pure) ---------- */
 
-export function makeRound(input: { at: Date; day: number; cluster: ClusterChoice; mode: Mode; score: number; counted: boolean; log: LogEntry[]; id?: string }): LoggedRound {
+export function makeRound(input: { at: Date; day: number; cluster: ClusterChoice; mode: Mode; score: number; counted: boolean; log: LogEntry[]; id?: string; event?: string }): LoggedRound {
   return {
     id: input.id ?? `${input.at.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     at: input.at.toISOString(),
@@ -48,6 +50,7 @@ export function makeRound(input: { at: Date; day: number; cluster: ClusterChoice
     mode: input.mode,
     score: input.score,
     counted: input.counted,
+    ...(input.event ? { event: input.event } : {}),
     entries: input.log.map((l) => ({ id: l.question.id, typed: l.typed.slice(0, MAX_ANSWER_LENGTH), level: l.level, pts: l.pts, timedOut: l.timedOut })),
   };
 }
@@ -86,7 +89,7 @@ export function sanitize(raw: unknown): LoggedRound[] {
     }
     // a missing or damaged day falls back to the day the round finished
     const day = isDayKey(r.day) ? r.day : dayKey(new Date(r.at));
-    out.push({ id: r.id, at: r.at, day, cluster: r.cluster, mode: r.mode as Mode, score: num(r.score), counted: r.counted !== false, entries });
+    out.push({ id: r.id, at: r.at, day, cluster: r.cluster, mode: r.mode as Mode, score: num(r.score), counted: r.counted !== false, ...(typeof r.event === "string" && /^[A-Z]{3,5}$/.test(r.event) ? { event: r.event } : {}), entries });
   }
   return out.slice(0, LOG_CAP);
 }
@@ -196,8 +199,8 @@ export interface ClusterSummary {
   /** Current daily streak: 0 unless the last counted daily round was today or yesterday. */
   streak: number;
   bestStreak: number;
-  /** Best score per mode, in points. */
-  best: Record<Mode, number>;
+  /** Best score per mode, in points. Event tests keep no best. */
+  best: Record<Exclude<Mode, "event">, number>;
 }
 /** One row per cluster choice, in picker order with "all" last. */
 export function clusterSummaries(stats: Stats, today: number, yesterday: number): ClusterSummary[] {

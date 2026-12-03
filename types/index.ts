@@ -22,9 +22,14 @@ export interface Question {
       launch, so that adding them does not change the daily rounds of earlier days, today's included. Practice and
       Unlimited use a prompt as soon as it is in the bank. */
   since?: number;
+  /** Event-guide units this prompt belongs to (ids from lib/guides/units). A prompt is tagged to a unit only if
+      someone who studied that unit's cards could reasonably get on the board. Most prompts have none. */
+  units?: string[];
 }
 
-export type Mode = "daily" | "practice" | "unlimited";
+/** "event" is an event test from an event guide. It is logged, but never counts in stats, bests, streaks or the
+    leaderboard. */
+export type Mode = "daily" | "practice" | "unlimited" | "event";
 
 /** One answered prompt in a round. `level` is -1 for a wrong answer or timeout. */
 export interface LogEntry {

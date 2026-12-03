@@ -87,7 +87,7 @@ Prompt ids that fit: MKT-01, POB-02, MKT-12, SEL-07, PROM-01, MKR-11, MKTE-13, M
 
 ## set-pht: Hospitality jobs and taking care of guests
 
-Area: none (setting unit for Principles of Hospitality and Tourism; not tied to one instructional area). PQ and CS indicators: not applicable. SP held for later: not applicable.
+Area: none (setting unit for the PHT guide; not tied to one instructional area). PQ and CS indicators: not applicable. SP held for later: not applicable.
 
 ### Cards (best seven-card plan)
 
@@ -168,7 +168,7 @@ Prompt ids that fit: FIN-01, FIN-03, FIN-05, FIN-10, PFL-01, BNK-01, BNK-03, CRD
 
 ## set-pbm: Office roles and business careers
 
-Area: none (setting unit for Principles of Business Management and Administration; not tied to one instructional area). PQ and CS indicators: not applicable. SP held for later: not applicable.
+Area: none (setting unit for the PBM guide; not tied to one instructional area). PQ and CS indicators: not applicable. SP held for later: not applicable.
 
 ### Cards (best seven-card plan)
 
@@ -796,28 +796,28 @@ Prompt ids that fit: POB-02, BMA-01, HRM-07, BMAE-16, BMAE-43, BMAE-23, MKTE-48,
 
 ## fmt-roleplay: How a Principles role-play works
 
-Area: none (format unit for all five Principles of Business Administration events). PQ and CS indicators: not applicable. SP held for later: not applicable.
+Area: none (format unit shared by the five Principles guides). PQ and CS indicators: not applicable. SP held for later: not applicable.
 
 Rule for the card writer: card text carries no numbers of minutes, indicators, points or weighting. Those come from the data table. Cards say "the preparation time", "the role-play", "your indicators", "the exam".
 
 ### Cards (best seven-card plan)
 
-1. **What a role-play is**: your event is an exam and a role-play; in the role-play you get a short written business situation with a list of your indicators, you play a person in that business, and a judge plays the person you talk to; it is a conversation, not a speech, and you do not know the indicators ahead of time. Codes: none
+1. **What a role-play is**: your event has two parts, a written exam plus a role-play; for the second part you get a short written business situation with a list of your indicators, you play a person in that business, and a judge plays the person you talk to; it is a conversation, not a speech, and you do not know the indicators ahead of time. Codes: none
 2. **Who you are, who the judge is**: you are usually an employee of the business in the situation, asked to explain an idea to someone: a coworker, a customer or a new hire, played by the judge; talk to that person, in that business, by the role's name, for the whole role-play. Codes: none
 3. **Using the preparation time**: read the situation once for the story (who am I, who is the judge, what do they want), then make one heading per indicator on your notes and under each write what it means and how it fits this business; you may bring those notes in with you, but nothing you prepared at home. Codes: none
 4. **How to explain an indicator**: two moves every time: first say what the idea means in plain words, then tie it to this business with an example from the situation; a definition alone, or a story with no definition, is only half an answer. Codes: none
 5. **One indicator at Sunny Paws Pet Supply (worked example)**: in an invented pet shop you are a sales associate and the judge is a new hire; the idea to explain is why listening to customers matters; the card shows the two moves: the meaning, then a shopper at Sunny Paws who needs food for an older dog. Codes: none
 6. **When the judge asks questions**: after you finish, the judge asks follow-up questions written for the event; they reach a little past your indicators; it is fine to pause, then answer straight and tie it back to the business; the judge ends by thanking you, and you thank them. Codes: none
-7. **What the judge scores**: how well you explained each of your indicators, how you answered the questions, and four career competencies: critical thinking, communication, decision making and innovation, each in a plain line (you reason it through, you are clear, you weigh what a choice leads to, you bring a fresh idea). Codes: none
+7. **What the judge scores**: how well you explained each of your indicators, how you answered the questions, and four wider skills: critical thinking, communication, decision making and innovation, each in a plain line (you reason it through, you are clear, you weigh what a choice leads to, you bring a fresh idea). Codes: none
 
 ### Does it fit?
 
 Yes. Seven cards are enough and each has one idea; a separate card on opening and closing the role-play (greeting, handshake, thanks) would be useful but is folded into cards 2 and 6 to stay at seven. The unit's facts change when the guidelines change, so every card needs a yearly check against the current guide, and the numbers must stay in the data table. Claims to fact-check:
 
 - That the indicators are not known in advance and are printed with the situation (the reference says so).
-- That notes made in the preparation time may be used in the role-play, and that printed references, visual aids, phones and tablets may not be brought; that a basic calculator is allowed in the exam and the preparation time. The reference also allows handing the judge materials made during the preparation time; no card depends on it.
-- That the judge scores the indicators, the follow-up questions and the career competencies. The reference names these three; the exact rows of the evaluation form (and whether there is an overall-impression row) were not in the reference and should be checked against a current evaluation form before card 7 is written.
-- The names of the four career competencies. The one-line meanings on card 7 must be our own words, not the guide's.
+- That notes made in the preparation time may be used in the role-play, and that printed references, visual aids, phones and tablets may not be brought; that a basic calculator is allowed in the exam and the preparation time. The reference also lets you hand the judge something you made while preparing; no card depends on it.
+- That the judge scores the indicators, the follow-up questions and the four wider skills. The reference names these three; the exact rows of the evaluation form (and whether there is a row for the judge's general impression) were not in the reference and should be checked against a current evaluation form before card 7 is written.
+- The names of the four wider skills. The one-line meanings on card 7 must be our own words, not the guide's.
 - Card 2's claim about the usual role (an employee explaining to a coworker, a customer or a new hire) comes from the task brief, not from the reference; check it against several released Principles role-plays. The reference says only that the judge is a business professional and that each event's situation is set in its own career area.
 - That the judge asks the questions after the competitor's response and closes by thanking them (in the reference); a handshake and self-introduction are custom, not a rule, and the card should present them as good manners.
 - That districts and chartered associations may run the event differently (for example timings, online exams, whether there is a final round with a second role-play); cards should describe the standard format and not promise it for every competition.

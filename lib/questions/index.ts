@@ -1,6 +1,7 @@
 /* Decallion question bank. Data only: add, edit or remove prompts in lib/questions/bank/ and no game code needs
    to change. Two files per career cluster: the main list, and <cluster>-easy.ts with
-   prompts a first-year member can answer from daily life (each ends with one example answer).
+   prompts a first-year member can answer from daily life (each ends with one example answer). A third file,
+   <cluster>-guides.ts, holds the prompts written for the event guides.
 
    id       unique id (topic prefix + number)
    cluster  bma, ent, fin, ht or mkt (see clusters.ts). Must match the file the prompt is in.
@@ -10,6 +11,9 @@
    q        the prompt. It must have many correct answers.
    why      one-line explanation shown in the round review
    a        answer board: [display answer, level, ...accepted aliases]
+   since    optional: the first day the prompt may be in a daily round (a day key such as 20261201)
+   units    optional: the guide units the prompt belongs to. For prompts that were in the bank before the guides,
+            this is filled in from units.ts.
             level 1 Roll Call (what most people say) ... 6 DECA Glass (the curated rarest answer)
 
    Levels are editorial estimates of how rarely a room of competitors would give the answer.
@@ -18,25 +22,42 @@
 import type { ClusterChoice, ClusterId, Question } from "@/types";
 import { BMA } from "./bank/bma";
 import { BMA_EASY } from "./bank/bma-easy";
+import { BMA_GUIDES } from "./bank/bma-guides";
 import { ENT } from "./bank/ent";
 import { ENT_EASY } from "./bank/ent-easy";
+import { ENT_GUIDES } from "./bank/ent-guides";
 import { FIN } from "./bank/fin";
 import { FIN_EASY } from "./bank/fin-easy";
+import { FIN_GUIDES } from "./bank/fin-guides";
 import { HT } from "./bank/ht";
 import { HT_EASY } from "./bank/ht-easy";
+import { HT_GUIDES } from "./bank/ht-guides";
 import { MKT } from "./bank/mkt";
 import { MKT_EASY } from "./bank/mkt-easy";
+import { MKT_GUIDES } from "./bank/mkt-guides";
 import { CLUSTER_IDS } from "./clusters";
+import { UNIT_TAGS } from "./units";
 
 export * from "./clusters";
 
-/* The easy prompts come last in each cluster: the order is part of how a daily round is drawn. */
+/** prompt id -> the guide units it is tagged to in units.ts */
+const UNITS_OF = new Map<string, string[]>();
+for (const [unit, ids] of Object.entries(UNIT_TAGS)) for (const id of ids) UNITS_OF.set(id, [...(UNITS_OF.get(id) ?? []), unit]);
+/** Adds the unit tags to the prompts that have any. Nothing else about a prompt changes. */
+function tagged(list: Question[]): Question[] {
+  return list.map((q) => {
+    const units = [...new Set([...(q.units ?? []), ...(UNITS_OF.get(q.id) ?? [])])];
+    return units.length ? { ...q, units } : q;
+  });
+}
+
+/* The order is part of how a daily round is drawn: the main list, then the easy prompts, then the guide prompts. */
 export const BANK: Record<ClusterId, Question[]> = {
-  bma: [...BMA, ...BMA_EASY],
-  ent: [...ENT, ...ENT_EASY],
-  fin: [...FIN, ...FIN_EASY],
-  ht: [...HT, ...HT_EASY],
-  mkt: [...MKT, ...MKT_EASY],
+  bma: tagged([...BMA, ...BMA_EASY, ...BMA_GUIDES]),
+  ent: tagged([...ENT, ...ENT_EASY, ...ENT_GUIDES]),
+  fin: tagged([...FIN, ...FIN_EASY, ...FIN_GUIDES]),
+  ht: tagged([...HT, ...HT_EASY, ...HT_GUIDES]),
+  mkt: tagged([...MKT, ...MKT_EASY, ...MKT_GUIDES]),
 };
 export const QUESTIONS: Question[] = CLUSTER_IDS.flatMap((c) => BANK[c]);
 

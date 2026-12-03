@@ -4,7 +4,8 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { NO_DEFINITION } from "./AnswerCard";
 import { useDefinitions, useDefinitionsFailed } from "./useDefinitions";
 import { ClusterIcon } from "@/components/game/ClusterIcon";
-import { CLUSTER_IDS, QUESTIONS, clusterInfo } from "@/lib/questions";
+import { ALL_PROMPTS } from "@/lib/guides/prompts";
+import { CLUSTER_IDS, clusterInfo } from "@/lib/questions";
 import { definitionOf } from "@/lib/questions/defs";
 import { LEVELS } from "@/lib/scoring";
 import {
@@ -24,7 +25,7 @@ export default function StudyPage() {
   const [filter, setFilter] = useState<StudyFilter>({ cluster: "all", hideLearned: false });
   const [armed, setArmed] = useState(false);
 
-  const groups = useMemo(() => groupTerms(list, QUESTIONS, filter), [list, filter]);
+  const groups = useMemo(() => groupTerms(list, ALL_PROMPTS, filter), [list, filter]);
   // only the clusters that have terms showing are loaded
   const defs = useDefinitions(groups.map((g) => g.cluster).filter(Boolean).join(","));
   const failed = useDefinitionsFailed();

@@ -1,5 +1,5 @@
 /* A short definition for every answer on every board, shown when a player opens an answer in the round review, the
-   training log or the study list. One JSON file per cluster:
+   training log or the study list. One JSON file per cluster, plus guide.json for the prompts only the guides use:
 
      { "FIN-01": { "Stocks": "Shares of ownership in a company ...", "Bonds": "..." }, "FIN-02": { ... } }
 
@@ -12,7 +12,11 @@ import type { ClusterId } from "@/types";
 export type Definitions = Record<string, Record<string, string>>;
 
 const loaders: Record<ClusterId, () => Promise<{ default: unknown }>> = {
-  bma: () => import("./bma.json"),
+  // the guides' role-play format prompts are filed under bma; their definitions are kept apart in guide.json
+  bma: async () => {
+    const [bma, guide] = await Promise.all([import("./bma.json"), import("./guide.json")]);
+    return { default: { ...bma.default, ...guide.default } };
+  },
   ent: () => import("./ent.json"),
   fin: () => import("./fin.json"),
   ht: () => import("./ht.json"),

@@ -1,6 +1,8 @@
 /* Pure game rules: answer matching, round building, the shared daily seed, and data checks. No DOM access, so the
    server scores a round with exactly the same code the browser plays it with. */
 import type { AnswerRow, ClusterChoice, ClusterId, Mode, Question } from "@/types";
+import type { DecaEvent, EventFamily } from "@/lib/events/registry";
+import { CORE_GROUPS, districtUnits, examShare, settingUnit, type CoreGroup } from "@/lib/guides/path";
 import { CLUSTER_IDS } from "@/lib/questions/clusters";
 import { LEVELS, pointsFor } from "@/lib/scoring";
 
@@ -393,6 +395,101 @@ export function buildRound(questions: Question[], opts: RoundOptions): Question[
 }
 
 /** Scores typed answers against a round. Used by the server so a submitted score cannot be made up. */
+/* ---------- event rounds (event guides) ---------- */
+
+/** One line of an event test recipe: how many prompts to draw, and from where.
+    "core": that many prompts from that many different instructional areas of the Core, the areas drawn with odds in
+    proportion to the district exam blueprint. "setting": from the event's setting unit. "district": from the Core
+    units for this season's district instructional area; when that area is not confirmed, one more "core" prompt. */
+export interface RecipeSlot {
+  from: "core" | "setting" | "district";
+  count: number;
+}
+/** Event test recipes by family. A family with no row has no event test yet, and eventRound() returns []. */
+export const EVENT_RECIPES: Partial<Record<EventFamily, RecipeSlot[]>> = {
+  principles: [{ from: "core", count: 5 }, { from: "setting", count: 1 }, { from: "district", count: 1 }],
+};
+/** The hardest prompt an event test may use, by family. First-year events use easy and medium prompts only. */
+const EVENT_MAX_DIFF: Partial<Record<EventFamily, number>> = { principles: 2 };
+
+/** The prompt ids of every daily round on one day: all five clusters and the mixed round. Event tests and unit
+    checkpoints never use these, so a guide cannot show a board from a round that is still on the leaderboard. */
+export function dailyIds(questions: Question[], day: number = dayKey()): Set<string> {
+  const ids = new Set<string>();
+  for (const cluster of ["all", ...CLUSTER_IDS] as ClusterChoice[]) for (const q of dailyRound(questions, cluster, day)) ids.add(q.id);
+  return ids;
+}
+
+/** True when two prompts are near-copies (the same board asked about a guest and about a customer, say): more than
+    half of the answers on the smaller board are also on the other. A round never holds both. */
+export function twins(a: Question, b: Question): boolean {
+  if (a.id === b.id) return true;
+  const keys = boardKeys(a);
+  let shared = 0;
+  for (const key of boardKeys(b)) if (keys.has(key)) shared++;
+  return shared > Math.min(a.a.length, b.a.length) / 2;
+}
+/* The display answers of a board as loose keys, worked out once per prompt: twins() is asked many times per draw. */
+const boardKeyCache = new WeakMap<Question, Set<string>>();
+function boardKeys(q: Question): Set<string> {
+  let keys = boardKeyCache.get(q);
+  if (!keys) boardKeyCache.set(q, (keys = new Set(q.a.map((row) => looseKey(row[0])))));
+  return keys;
+}
+
+export interface EventRoundOptions {
+  /** Day key. When given, the round is seeded by the event and the day, so everyone studying the event that day
+      gets the same prompts. */
+  day?: number;
+  /** Random source for an unseeded round. Ignored when `day` is given. */
+  rand?: () => number;
+  /** Prompt ids that must not be drawn: today's daily rounds (see dailyIds). */
+  avoid?: Iterable<string>;
+}
+
+/** The event test for one event: prompts tagged to the units on the event's path, drawn by the family's recipe,
+    no prompt (or near-copy) twice, easiest first. Returns [] for a family with no recipe, and when the tagged prompts
+    cannot fill the recipe. `questions` may include prompts whose `since` day has not come: a guide uses a prompt as
+    soon as it is in the bank, as Practice does. */
+export function eventRound(questions: Question[], event: DecaEvent, opts: EventRoundOptions = {}): Question[] {
+  const recipe = EVENT_RECIPES[event.family];
+  if (!recipe) return [];
+  const rand = opts.day === undefined ? opts.rand ?? Math.random : rng(hash(`event:${event.code}:${opts.day}`));
+  const avoid = new Set(opts.avoid ?? []);
+  const maxDiff = EVENT_MAX_DIFF[event.family] ?? 3;
+  // sorted by id, so a seeded round does not depend on the order of the bank
+  const usable = questions.filter((q) => q.diff <= maxDiff && !avoid.has(q.id) && q.units?.length).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const picked: Question[] = [];
+  const usedGroups = new Set<CoreGroup>();
+  const free = (units: string[]) => usable.filter((q) => q.units!.some((u) => units.includes(u)) && !picked.some((p) => twins(p, q)));
+  const take = (units: string[]): boolean => {
+    // a unit first, then a prompt in it, so a unit with many prompts is not drawn more often than its neighbours
+    const withPrompts = units.filter((u) => free([u]).length > 0);
+    if (!withPrompts.length) return false;
+    const from = free([withPrompts[Math.floor(rand() * withPrompts.length)]]);
+    picked.push(from[Math.floor(rand() * from.length)]);
+    return true;
+  };
+  const takeCore = (): boolean => {
+    const open = CORE_GROUPS.filter((g) => !usedGroups.has(g) && examShare(g) > 0 && free(g.units).length > 0);
+    const total = open.reduce((sum, g) => sum + examShare(g), 0);
+    if (!total) return false;
+    let at = rand() * total;
+    const group = open.find((g) => (at -= examShare(g)) < 0) ?? open[open.length - 1];
+    usedGroups.add(group);
+    return take(group.units);
+  };
+  for (const slot of recipe) {
+    for (let i = 0; i < slot.count; i++) {
+      const district = slot.from === "district" ? districtUnits(event) : [];
+      const ok = slot.from === "setting" ? take([settingUnit(event)]) : district.length ? take(district) : takeCore();
+      if (!ok) return [];
+    }
+  }
+  // easiest first; the draw order breaks ties, so a seeded round is always in the same order
+  return picked.map((q, i) => ({ q, i })).sort((a, b) => a.q.diff - b.q.diff || a.i - b.i).map((x) => x.q);
+}
+
 export function scoreAnswers(round: Question[], answers: string[]): { score: number; levels: number[] } {
   const levels = round.map((q, i) => {
     const row = match(q, answers[i] ?? "");

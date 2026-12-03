@@ -50,9 +50,9 @@ describe("event registry", () => {
       for (const area of e.districtAreas) expect(Object.keys(CORE_DISTRICT).some((a) => sameArea(a, area)), e.code + " " + area).toBe(true);
     }
   });
-  it("has shipped no guide and marked nothing as read by a person yet", () => {
+  it("has shipped only the pilot guide and marked nothing as read by a person yet", () => {
     // Update this test when a wave ships. `reviewedBy` is only ever set by a person.
-    expect(EVENTS.filter((e) => e.guide).map((e) => e.code)).toEqual([]);
+    expect(EVENTS.filter((e) => e.guide).map((e) => e.code)).toEqual(["PMK"]);
     expect(EVENTS.filter((e) => e.reviewedBy).map((e) => e.code)).toEqual([]);
   });
   it("finds an event by code in any case", () => {

@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ClusterPicker } from "./ClusterPicker";
 import { EndView } from "./EndView";
@@ -10,17 +11,23 @@ import { PromptView } from "./PromptView";
 import { RevealView } from "./RevealView";
 import { RoundReview } from "./RoundReview";
 import { createScene, type Scene } from "./scene";
+import { EventReady } from "@/components/guides/EventReady";
+import { NOT_CHECKED, UNOFFICIAL } from "@/components/guides/Notice";
 import { StatsSummary } from "@/components/log/StatsSummary";
 import { Sheet } from "@/components/ui/Sheet";
 import { useToday } from "@/components/ui/useToday";
-import { STRIKES, buildRound, dailyEnabled, dayKey, match, prevDayKey } from "@/lib/game-engine";
+import { eventByCode } from "@/lib/events/registry";
+import { STRIKES, buildRound, dailyEnabled, dailyIds, dayKey, eventRound, match, prevDayKey } from "@/lib/game-engine";
+import { pathFor } from "@/lib/guides/path";
+import { ALL_PROMPTS } from "@/lib/guides/prompts";
+import { saveTest, unitsToRevisit } from "@/lib/guides/progress";
 import { ALL_CLUSTERS, CLUSTER_IDS, QUESTIONS, clusterInfo } from "@/lib/questions";
 import { appendRound, makeRound } from "@/lib/log";
 import { LEVELS, LEVEL_KEYS, pointsFor } from "@/lib/scoring";
 import { countsNow, load, markDailyStarted, record, snapshot, subscribe, type RecordOutcome } from "@/lib/stats";
 import type { ClusterChoice, LogEntry, Mode, PracticeSetup as Setup, Question } from "@/types";
 
-type View = "clusters" | "modes" | "setup" | "intro" | "play" | "climb" | "reveal" | "end";
+type View = "clusters" | "modes" | "setup" | "ready" | "intro" | "play" | "climb" | "reveal" | "end";
 type Panel = "help" | "review" | null;
 
 function soundPref(): boolean {
@@ -31,8 +38,20 @@ function soundPref(): boolean {
   }
 }
 
-/* Owns the round state and the flow between screens. Rules live in lib/, drawing in scene.ts. */
-export default function Game() {
+/** An event test from an event guide: the event's code, and whether the first round is the day's shared event round
+    (the same prompts for everyone) or a freshly drawn test. */
+export interface EventPlay {
+  code: string;
+  shared: boolean;
+}
+
+/* Owns the round state and the flow between screens. Rules live in lib/, drawing in scene.ts.
+   With `event`, the same screen runs an event test instead: no cluster or mode pickers, and nothing is added to the
+   stats, bests, streaks or the leaderboard. */
+export default function Game({ event: play }: { event?: EventPlay } = {}) {
+  const router = useRouter();
+  const event = play ? eventByCode(play.code) : undefined;
+  const home: View = event ? "ready" : "clusters";
   const screenRef = useRef<HTMLDivElement>(null);
   const skyRef = useRef<HTMLCanvasElement>(null);
   const uiRef = useRef<HTMLCanvasElement>(null);
@@ -49,9 +68,13 @@ export default function Game() {
   useEffect(() => {
     soundNow.current = sound;
   }, [sound]);
-  const [view, setView] = useState<View>("clusters");
+  const [view, setView] = useState<View>(home);
   const [mode, setMode] = useState<Mode>("daily");
-  const [cluster, setCluster] = useState<ClusterChoice>("all");
+  const [cluster, setCluster] = useState<ClusterChoice>(event?.cluster ?? "all");
+  const [shared, setShared] = useState(play?.shared ?? false); // event tests: is the next round the day's shared one
+  const [wasShared, setWasShared] = useState(false);
+  const [flagged, setFlagged] = useState<string[]>([]); // event tests: units the last test sends the player back to
+  const [short, setShort] = useState(false); // event tests: too few prompts to draw a test
   const [backFrom, setBackFrom] = useState<ClusterChoice | null>(null); // cluster to refocus in the picker after Back
   const [setup, setSetup] = useState<Setup>({ clusters: CLUSTER_IDS.slice(), diff: 0, timer: true });
   const [round, setRound] = useState<Question[]>([]);
@@ -101,6 +124,7 @@ export default function Game() {
 
   // the chosen cluster tints the screen and the elevator; the cluster picker itself stays neutral
   const chosen = view === "clusters" ? null : cluster;
+  const guideHref = event ? `/guides/${event.code.toLowerCase()}` : "/";
   const tint = chosen ? clusterInfo(chosen).color : ALL_CLUSTERS.color;
   useEffect(() => {
     scene.current?.setAccent(tint);
@@ -120,7 +144,7 @@ export default function Game() {
     setIdx(0);
     setBackFrom(null);
     setPanel(null);
-    setView("clusters");
+    setView(home);
   }
 
   function pick(c: ClusterChoice) {
@@ -133,8 +157,17 @@ export default function Game() {
     scene.current?.wake();
     if (m === "daily" && !dailyEnabled(QUESTIONS, cluster)) return;
     const day = dayKey(); // read now: the page may have been open since before midnight
-    const next = buildRound(QUESTIONS, m === "practice" ? { mode: m, cluster, clusters: setup.clusters, diff: setup.diff } : { mode: m, cluster, seed: day });
-    if (!next.length) return goHome();
+    if (m === "event" && !event) return;
+    // an event test never uses a prompt from one of today's daily rounds, whose boards are still sealed
+    const next = m === "event" ? eventRound(ALL_PROMPTS, event!, { day: shared ? day : undefined, avoid: dailyIds(QUESTIONS, day) }) : buildRound(QUESTIONS, m === "practice" ? { mode: m, cluster, clusters: setup.clusters, diff: setup.diff } : { mode: m, cluster, seed: day });
+    if (!next.length) {
+      setShort(m === "event");
+      return goHome();
+    }
+    if (m === "event") {
+      setWasShared(shared);
+      setShared(false); // the shared round is the same all day, so the next test is a fresh draw
+    }
     scene.current?.reset();
     answered.current = false;
     setMode(m);
@@ -176,6 +209,17 @@ export default function Game() {
   }
 
   function finish() {
+    if (mode === "event" && event) {
+      // an event test goes in the training log and the guide's progress, and nowhere else
+      const back = unitsToRevisit(log.filter((l) => l.level === -1).map((l) => l.question), pathFor(event));
+      const at = new Date();
+      saveTest(event.code, { at: at.toISOString(), day: roundDay, score, credit: log.filter((l) => l.level !== -1).length, total: log.length, shared: wasShared, flagged: back });
+      appendRound(makeRound({ at, day: roundDay, cluster, mode, score, counted: false, log, event: event.code }));
+      setFlagged(back);
+      setOutcome(null);
+      setView("end");
+      return;
+    }
     let out: RecordOutcome | null = null;
     // Add to what is in storage now, and check again that the daily was not logged elsewhere while this round ran.
     const saved = load();
@@ -232,9 +276,9 @@ export default function Game() {
       <canvas id="ui" ref={uiRef} aria-hidden="true" />
       <div className="stage" inert={open !== null}>
         <div className="sbar">
-          <span className="mute tagline">Rare-answer business trivia for DECA competitors</span>
+          <span className="mute tagline">{event ? `${UNOFFICIAL} ${event.reviewedBy ? "" : NOT_CHECKED}` : "Rare-answer business trivia for DECA competitors"}</span>
           <div className="tools">
-            <button type="button" className="ghost mini" id="homeBtn" onClick={goHome}>Home</button>
+            <button type="button" className="ghost mini" id="homeBtn" onClick={event ? () => router.push(guideHref) : goHome}>{event ? "Guide" : "Home"}</button>
             <button type="button" className="ghost mini" id="helpBtn" aria-haspopup="dialog" onClick={() => setPanel("help")}>How to play</button>
             <button type="button" className="ghost mini" id="snd" aria-pressed={sound} onClick={toggleSound}>{sound ? "Sound on" : "Sound off"}</button>
           </div>
@@ -245,7 +289,8 @@ export default function Game() {
           <ModePicker cluster={cluster} stats={stats} today={today} yesterday={yesterday} onStart={start} onPractice={() => setView("setup")} onBack={() => { setBackFrom(cluster); setView("clusters"); }} />
         )}
         {view === "setup" && <PracticeSetup cluster={cluster} setup={setup} onChange={setSetup} onGo={() => start("practice")} onBack={() => setView("modes")} />}
-        {view === "intro" && <Intro cluster={cluster} mode={mode} prompts={round.length} timed={timed} onDone={() => setView("play")} />}
+        {view === "ready" && event && <EventReady event={event} shared={shared} short={short} onStart={() => start("event")} />}
+        {view === "intro" && <Intro cluster={cluster} mode={mode} prompts={round.length} timed={timed} title={event?.name} onDone={() => setView("play")} />}
         {view === "play" && round[idx] && (
           <PromptView key={`${round[idx].id}-${idx}`} question={round[idx]} timed={timed} onAnswer={answer} onLastSeconds={() => scene.current?.tone(880, 0.05, 0, "square", 0.03)} onWrongTry={() => scene.current?.tone(150, 0.16, 0, "sawtooth", 0.04)} />
         )}
@@ -253,7 +298,7 @@ export default function Game() {
           <RevealView entry={last} last={roundOver} onNext={next} missNote={mode === "unlimited" ? `Miss ${strikes} of ${STRIKES}.` : last.timedOut ? "The clock ran out." : last.typed ? "Not on the board." : "Skipped."} />
         )}
         {view === "end" && (
-          <EndView cluster={cluster} mode={mode} log={log} score={score} outcome={outcome} day={roundDay} onTick={countTick} onLand={countLanded} onAgain={() => start(mode)} onReview={() => setPanel("review")} onHome={goHome} />
+          <EndView cluster={cluster} mode={mode} log={log} score={score} outcome={outcome} day={roundDay} onTick={countTick} onLand={countLanded} onAgain={() => start(mode)} onReview={() => setPanel("review")} onHome={event ? () => router.push(guideHref) : goHome} event={event ? { code: event.code, flagged } : undefined} />
         )}
       </div>
 
@@ -271,6 +316,7 @@ export default function Game() {
               <p><b>Daily:</b> seven prompts, the same for everyone. Your first run counts.</p>
               <p><b>Unlimited:</b> keep going until three misses.</p>
               <p><b>Practice:</b> choose the difficulty and turn the clock off if you like.</p>
+              {event && <p><b>Event test:</b> seven prompts from the units of your event guide. It is saved in your training log, and does not change your stats, streaks or the leaderboard.</p>}
               <p>After a round, Review answers shows every board. Tap an answer to see it explained and save it to your study list.</p>
               <p className="mute">{QUESTIONS.length} prompts across {CLUSTER_IDS.length} career clusters.</p>
             </section>
